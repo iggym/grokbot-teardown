@@ -1,0 +1,7 @@
+.git
+.agent
+docs
+AGENTS.md
+agy-prompts.md
+cloudflare.config.ts
+.assetsignore
