@@ -3,15 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SpaceXSI Grok Bot — Exploded 3D Security Teardown</title>
-  <meta name="description" content="Interactive 3D architectural security teardown of SpaceXSI Grok Bot covering Security & Isolation, Autonomy & Memory, Platform Economics, and Multi-Agent Dynamics.">
+  <title>SpaceXSI Grok Bot — Interactive 3D Security Teardown</title>
+  <meta name="description" content="Interactive 3D architectural diorama and security teardown of SpaceXSI Grok Bot using everyday physical metaphors across Security & Isolation, Autonomy & Memory, Platform Economics, and Multi-Agent Dynamics.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F7F7F5' stroke='%23DCDCD6' stroke-width='2'/%3E%3Cpath d='M16 5L27 11L16 17L5 11Z' fill='none' stroke='%231F6F54' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M5 16L16 22L27 16' fill='none' stroke='%23A35C00' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5 21L16 27L27 21' fill='none' stroke='%23A82B2B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
   <style>
     :root {
       --bg-page: #F7F7F5;
       --bg-card: #FFFFFF;
       --bg-subtle: #EFEEE9;
-      --bg-glass: rgba(255, 255, 255, 0.78);
+      --bg-glass: rgba(255, 255, 255, 0.84);
       --ink-primary: #141413;
       --ink-secondary: #52524E;
       --ink-muted: #6E6E68;
@@ -23,7 +33,8 @@
       --accent-warn-bg: #FAF1E4;
       --accent-risk: #A82B2B;
       --accent-risk-bg: #F9EAEA;
-      --shadow-soft: 0 10px 30px rgba(20, 20, 19, 0.06);
+      --accent-amber: #C97A10;
+      --shadow-soft: 0 12px 32px rgba(20, 20, 19, 0.06);
       --shadow-card: 0 2px 10px rgba(20, 20, 19, 0.04);
       --radius-sm: 6px;
       --radius-md: 10px;
@@ -176,7 +187,7 @@
 
     /* Hero + Verdict */
     .hero-section {
-      padding: 2rem 0 1.25rem;
+      padding: 1.85rem 0 1.15rem;
     }
 
     .hero-eyebrow {
@@ -188,7 +199,7 @@
       color: var(--ink-secondary);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
     }
 
     .eyebrow-dot {
@@ -207,12 +218,12 @@
     }
 
     .hero-copy {
-      max-width: 700px;
+      max-width: 740px;
     }
 
     h1 {
-      margin: 0 0 0.5rem;
-      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.6rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.12;
@@ -221,21 +232,21 @@
 
     .hero-lead {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--ink-secondary);
-      max-width: 64ch;
+      max-width: 66ch;
     }
 
     .hero-meta {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--ink-secondary);
       text-align: right;
     }
 
     /* Executive Verdict Bar */
     .verdict-bar {
-      margin-top: 1.25rem;
+      margin-top: 1.15rem;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 0.65rem;
@@ -246,7 +257,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.75rem 0.95rem;
+      padding: 0.72rem 0.92rem;
       background: var(--bg-card);
       border: 1px solid var(--border-hairline);
       border-left-width: 3.5px;
@@ -289,19 +300,19 @@
 
     /* 3D Studio Stage */
     .studio-section {
-      padding: 1rem 0 2.5rem;
+      padding: 0.85rem 0 2.5rem;
     }
 
     .studio-layout {
       display: grid;
-      grid-template-columns: 268px minmax(0, 1fr) 316px;
+      grid-template-columns: 274px minmax(0, 1fr) 316px;
       gap: 1rem;
       align-items: start;
     }
 
     .studio-sticky-wrap {
       position: sticky;
-      top: 4.5rem;
+      top: 4.4rem;
     }
 
     .hud-panel {
@@ -311,33 +322,35 @@
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-soft);
-      padding: 1rem;
+      padding: 0.95rem;
     }
 
     .hud-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--ink-secondary);
-      margin: 0 0 0.6rem;
+      margin: 0 0 0.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
     }
 
     .mode-group {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      margin-bottom: 1rem;
+      gap: 0.4rem;
+      margin-bottom: 0.8rem;
     }
 
     .mode-btn {
       width: 100%;
       text-align: left;
-      padding: 0.62rem 0.78rem;
+      padding: 0.56rem 0.72rem;
+      min-height: 44px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-hairline);
       background: var(--bg-card);
@@ -363,19 +376,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
     }
 
     .mode-btn-desc {
       display: block;
-      font-size: 0.72rem;
-      margin-top: 0.15rem;
+      font-size: 0.71rem;
+      margin-top: 0.12rem;
       color: var(--ink-secondary);
     }
 
     .mode-btn[aria-pressed="true"] .mode-btn-desc {
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.8);
     }
 
     .mode-dot {
@@ -396,30 +409,31 @@
     .divider {
       border: 0;
       border-top: 1px solid var(--border-hairline);
-      margin: 0.85rem 0;
+      margin: 0.75rem 0;
     }
 
     .layer-nav-list {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      margin-bottom: 0.9rem;
+      gap: 0.3rem;
+      margin-bottom: 0.75rem;
     }
 
     .layer-btn {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       width: 100%;
       text-align: left;
-      padding: 0.48rem 0.65rem;
+      padding: 0.44rem 0.6rem;
+      min-height: 38px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       background: transparent;
       color: var(--ink-primary);
       cursor: pointer;
       font-family: var(--font-sans);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -436,24 +450,89 @@
 
     .layer-index {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       padding: 0.12rem 0.36rem;
       border-radius: 4px;
       flex-shrink: 0;
     }
 
+    /* Interactive Gate & Takeover Controls */
+    .gate-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 0.52rem 0.72rem;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .action-btn--risk {
+      border-color: rgba(168, 43, 43, 0.35);
+      background: var(--accent-risk-bg);
+      color: var(--accent-risk);
+    }
+
+    .action-btn--risk:hover {
+      background: #F4DDDD;
+    }
+
+    .action-btn--approve {
+      border-color: var(--accent-safe);
+      background: var(--accent-safe);
+      color: #FFFFFF;
+    }
+
+    .action-btn--approve:hover {
+      background: #185843;
+    }
+
+    .action-btn[aria-pressed="true"].action-btn--takeover {
+      border-color: var(--accent-warn);
+      background: var(--accent-warn-bg);
+      color: #7D4600;
+    }
+
+    .action-pill {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+    }
+
     .control-row {
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.65rem;
     }
 
     .control-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--ink-secondary);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
     }
 
     .control-label span:last-child {
@@ -470,12 +549,12 @@
     .utility-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     .btn-subtle {
       padding: 0.45rem 0.6rem;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       font-family: var(--font-sans);
       color: var(--ink-primary);
@@ -484,7 +563,7 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease;
-      min-height: 32px;
+      min-height: 36px;
     }
 
     .btn-subtle:hover {
@@ -493,11 +572,11 @@
     }
 
     .flow-legend {
-      margin-top: 0.85rem;
+      margin-top: 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      font-size: 0.72rem;
+      gap: 0.32rem;
+      font-size: 0.71rem;
       color: var(--ink-secondary);
     }
 
@@ -507,20 +586,21 @@
       gap: 0.45rem;
     }
 
-    .legend-line {
-      width: 18px;
-      height: 3px;
-      border-radius: 2px;
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
       flex-shrink: 0;
     }
 
     /* Center Canvas Stage */
     .canvas-stage {
       position: relative;
-      height: 600px;
+      height: 620px;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-hairline);
-      background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #F7F7F5 66%, #EEEDE7 100%);
+      background:
+        radial-gradient(circle at 52% 28%, #FFFFFF 0%, #F5F4F0 62%, #E9E7DF 100%);
       overflow: hidden;
       box-shadow: var(--shadow-soft);
     }
@@ -533,12 +613,63 @@
       touch-action: pan-y;
     }
 
-    #scene-canvas.is-dragging {
+    #scene-canvas:active {
       cursor: grabbing;
     }
 
-    #scene-canvas.is-hovering {
-      cursor: pointer;
+    .stage-top-bar {
+      position: absolute;
+      top: 0.85rem;
+      left: 1rem;
+      right: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      z-index: 4;
+    }
+
+    .mode-readout {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .stage-status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 0.26rem 0.62rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .stage-status-chip.is-alert {
+      background: var(--accent-risk-bg);
+      border-color: rgba(168, 43, 43, 0.35);
+      color: var(--accent-risk);
+      font-weight: 700;
+    }
+
+    .stage-status-chip.is-takeover {
+      background: var(--accent-warn-bg);
+      border-color: rgba(163, 92, 0, 0.35);
+      color: #7D4600;
+      font-weight: 700;
     }
 
     .stage-caption {
@@ -552,43 +683,61 @@
       gap: 0.5rem;
       pointer-events: none;
       flex-wrap: wrap;
+      z-index: 4;
     }
 
     .stage-chip {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       color: var(--ink-secondary);
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border-hairline);
       border-radius: 999px;
-      padding: 0.28rem 0.65rem;
+      padding: 0.24rem 0.62rem;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
 
-    .stage-top-bar {
+    /* Inline Floating Callout Bar for Paused Risky Packet */
+    .stage-approve-toast {
       position: absolute;
-      top: 0.85rem;
-      left: 1rem;
-      right: 1rem;
-      display: flex;
-      justify-content: space-between;
+      left: 50%;
+      bottom: 3.1rem;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: none;
       align-items: center;
-      pointer-events: none;
-      gap: 0.5rem;
+      gap: 0.65rem;
+      padding: 0.45rem 0.55rem 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--accent-risk);
+      box-shadow: 0 10px 26px rgba(20, 20, 19, 0.14);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      max-width: calc(100% - 1.5rem);
     }
 
-    .mode-readout {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.28rem 0.65rem;
+    .stage-approve-toast.is-visible {
+      display: flex;
+    }
+
+    .toast-approve-btn {
+      padding: 0.36rem 0.78rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--border-hairline);
-      color: var(--ink-primary);
+      border: 0;
+      background: var(--accent-safe);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast-approve-btn:hover {
+      background: #185843;
     }
 
     /* CSS Fallback Isometric Stack (when WebGL / Three.js unavailable) */
@@ -600,7 +749,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.85rem;
+      gap: 0.8rem;
     }
 
     .css-fallback.is-active {
@@ -614,7 +763,7 @@
       background: rgba(255, 255, 255, 0.94);
       border: 2px solid var(--border-strong);
       box-shadow: 0 12px 24px rgba(20, 20, 19, 0.08);
-      transform: perspective(900px) rotateX(18deg) rotateZ(-4deg);
+      transform: perspective(900px) rotateX(14deg) rotateZ(-3deg);
       cursor: pointer;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       text-align: left;
@@ -623,7 +772,7 @@
 
     .fb-layer:hover,
     .fb-layer[aria-pressed="true"] {
-      transform: perspective(900px) rotateX(10deg) rotateZ(-1deg) translateY(-3px);
+      transform: perspective(900px) rotateX(8deg) rotateZ(-1deg) translateY(-3px);
       box-shadow: 0 16px 32px rgba(20, 20, 19, 0.14);
     }
 
@@ -637,36 +786,50 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .detail-metaphor {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.55rem;
     }
 
     .detail-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
     }
 
     .detail-summary {
-      margin: 0 0 0.85rem;
-      font-size: 0.84rem;
+      margin: 0 0 0.8rem;
+      font-size: 0.83rem;
       color: var(--ink-secondary);
     }
 
     .detail-list {
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.8rem;
       padding: 0;
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.48rem;
     }
 
     .detail-list li {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--ink-primary);
-      padding: 0.55rem 0.65rem;
+      padding: 0.52rem 0.65rem;
       background: var(--bg-card);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
@@ -674,38 +837,34 @@
 
     .detail-list li strong {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-family: var(--font-mono);
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--ink-secondary);
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.14rem;
     }
 
     .mode-impact-box {
-      padding: 0.65rem 0.75rem;
+      padding: 0.62rem 0.74rem;
       border-radius: var(--radius-sm);
       background: var(--bg-subtle);
       border: 1px solid var(--border-hairline);
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--ink-primary);
     }
 
     .mode-impact-box strong {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ink-secondary);
       margin-bottom: 0.2rem;
     }
 
-    /* Scroll Choreography Pillar Track */
-    .pillars-strip {
-      padding: 1.25rem 0 0.5rem;
-    }
-
+    /* Section Headings */
     .section-head {
       display: flex;
       align-items: flex-end;
@@ -730,6 +889,55 @@
       max-width: 65ch;
     }
 
+    /* Metaphor Quick Strip */
+    .metaphor-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+    }
+
+    .metaphor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+      box-shadow: var(--shadow-card);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .metaphor-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .metaphor-card strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-primary);
+      margin-bottom: 0.15rem;
+    }
+
+    .metaphor-card span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      line-height: 1.38;
+    }
+
+    .metaphor-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 0.2rem;
+    }
+
     /* Filter Bar */
     .filter-bar {
       display: flex;
@@ -750,7 +958,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-      min-height: 34px;
+      min-height: 36px;
     }
 
     .filter-btn:hover {
@@ -852,7 +1060,7 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 0.7rem 1.1rem;
+      padding: 0.72rem 1.1rem;
       background: var(--bg-subtle);
       border: 0;
       border-top: 1px solid var(--border-hairline);
@@ -1112,7 +1320,7 @@
     /* Responsive */
     @media (max-width: 1180px) {
       .studio-layout {
-        grid-template-columns: 240px minmax(0, 1fr);
+        grid-template-columns: 256px minmax(0, 1fr);
       }
       .studio-detail-col {
         grid-column: 1 / -1;
@@ -1146,24 +1354,26 @@
         justify-content: center;
       }
       .mode-readout {
-        font-size: 0.64rem;
-        padding: 0.22rem 0.6rem;
-        white-space: nowrap;
+        font-size: 0.63rem;
+        padding: 0.22rem 0.58rem;
       }
       #stage-scroll-chip,
       #renderer-status {
         display: none;
       }
       .stage-caption {
-        bottom: 0.6rem;
+        bottom: 0.55rem;
         left: 0.65rem;
         right: 0.65rem;
         justify-content: center;
       }
       .stage-chip {
-        font-size: 0.62rem;
-        padding: 0.2rem 0.55rem;
-        white-space: nowrap;
+        font-size: 0.61rem;
+        padding: 0.2rem 0.52rem;
+      }
+      .stage-approve-toast {
+        bottom: 2.55rem;
+        font-size: 0.72rem;
       }
       .header-nav a {
         font-size: 0.76rem;
@@ -1175,9 +1385,8 @@
       .studio-detail-col {
         order: 3;
       }
-      .mode-group {
-        display: grid;
-        grid-template-columns: 1fr;
+      .gate-controls {
+        grid-template-columns: 1fr 1fr;
       }
     }
   </style>
@@ -1201,7 +1410,7 @@
         </span>
       </a>
       <nav class="header-nav" aria-label="Primary">
-        <a href="#model-stage">3D Model</a>
+        <a href="#model-stage">3D Diorama</a>
         <a href="#teardown-grid">4-Pillar Findings</a>
         <a href="#comparison">Deployment Modes</a>
         <a href="#hardening">Hardening Checklist</a>
@@ -1215,13 +1424,13 @@
       <div class="stage-container">
         <div class="hero-eyebrow">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          SpaceXSI Grok Bot &middot; Exploded Trust-Boundary Analysis
+          SpaceXSI Grok Bot &middot; Interactive Diorama Teardown
         </div>
         <div class="hero-grid">
           <div class="hero-copy">
             <h1 tabindex="-1">Split Trust Boundary, Shared microVM.</h1>
             <p class="hero-lead">
-              An interactive architectural teardown separating what SpaceXSI isolates out-of-band (MCP OAuth token injection &amp; live human takeover) from what shares a single durable disk (multi-bot sessions, cookies, CLI credentials, and default open egress).
+              A tabletop architectural teardown using everyday objects—a glass apartment display case, an outside brass key, an unlatching mail window, a parking-gate barrier, and a sealed filing cabinet—to show what SpaceXSI isolates out-of-band versus what shares a single durable disk.
             </p>
           </div>
           <div class="hero-meta">
@@ -1234,28 +1443,28 @@
           <div class="verdict-badge verdict-badge--safe">
             <div>
               <span class="verdict-label">Out-of-Band MCP</span>
-              <span class="verdict-sub">Raw OAuth tokens never enter the VM</span>
+              <span class="verdict-sub">Master key hangs outside the glass</span>
             </div>
             <span class="status-pill pill-safe">Isolated</span>
           </div>
           <div class="verdict-badge verdict-badge--risk">
             <div>
               <span class="verdict-label">Multi-Bot VM</span>
-              <span class="verdict-sub">Shared disk, cookies &amp; CLI secrets</span>
+              <span class="verdict-sub">Shared desk, cookies &amp; CLI secrets</span>
             </div>
             <span class="status-pill pill-risk">Shared</span>
           </div>
           <div class="verdict-badge verdict-badge--warn">
             <div>
               <span class="verdict-label">Memory</span>
-              <span class="verdict-sub">No native inspect, diff, or export UI</span>
+              <span class="verdict-sub">Sealed cabinet — no inspect or export UI</span>
             </div>
             <span class="status-pill pill-warn">Black Box</span>
           </div>
           <div class="verdict-badge verdict-badge--risk">
             <div>
               <span class="verdict-label">Default Egress</span>
-              <span class="verdict-sub">Unrestricted outbound on default plans</span>
+              <span class="verdict-sub">Open window on default plans</span>
             </div>
             <span class="status-pill pill-risk">Open</span>
           </div>
@@ -1263,13 +1472,13 @@
       </div>
     </section>
 
-    <!-- 3D Exploded Trust-Boundary Stage -->
+    <!-- 3D Everyday Metaphors Diorama Stage -->
     <section id="model-stage" class="studio-section" aria-labelledby="model-heading">
       <div class="stage-container">
-        <h2 id="model-heading" class="visually-hidden">Interactive 3D Exploded Trust-Boundary Model</h2>
+        <h2 id="model-heading" class="visually-hidden">Interactive 3D Tabletop Diorama of Grok Bot Trust Boundaries</h2>
         <div class="studio-layout">
           <!-- Left HUD Column -->
-          <aside class="hud-panel studio-controls-col studio-sticky-wrap" aria-label="Model controls">
+          <aside class="hud-panel studio-controls-col studio-sticky-wrap" aria-label="Diorama controls">
             <p class="hud-eyebrow">
               <span>Deployment Mode</span>
               <span id="active-mode-short">Personal</span>
@@ -1280,57 +1489,72 @@
                   Personal Bot
                   <span class="mode-dot dot-warn" aria-hidden="true"></span>
                 </span>
-                <span class="mode-btn-desc">1 microVM, 3 sub-screens, 1 durable disk</span>
+                <span class="mode-btn-desc">Window open &middot; 1 glass unit, shared desk</span>
               </button>
               <button type="button" class="mode-btn" data-mode="team" aria-pressed="false">
                 <span class="mode-btn-title">
                   Team Bot
                   <span class="mode-dot dot-risk" aria-hidden="true"></span>
                 </span>
-                <span class="mode-btn-desc">Shared team computer fed by group chats</span>
+                <span class="mode-btn-desc">Shared room fed by group chat tiles</span>
               </button>
               <button type="button" class="mode-btn" data-mode="enterprise" aria-pressed="false">
                 <span class="mode-btn-title">
                   Enterprise Hardened
                   <span class="mode-dot dot-safe" aria-hidden="true"></span>
                 </span>
-                <span class="mode-btn-desc">TLS proxy shield &amp; Inference Hook gate</span>
+                <span class="mode-btn-desc">Shutter closed &middot; Gate arm &amp; key locked</span>
               </button>
             </div>
 
             <hr class="divider">
 
             <p class="hud-eyebrow">
-              <span>Trust Boundary Layers</span>
-              <span>Click or Select</span>
+              <span>Inspect Objects</span>
+              <span>4 Metaphors</span>
             </p>
-            <div class="layer-nav-list" role="group" aria-label="Inspect trust boundary layer">
+            <div class="layer-nav-list" role="group" aria-label="Inspect physical metaphor layer">
               <button type="button" class="layer-btn" data-layer="0" aria-pressed="false">
                 <span class="layer-index pill-safe">L1</span>
-                <span>User Device &amp; Takeover</span>
+                <span>Desk Lamp &amp; Gate Arm</span>
               </button>
               <button type="button" class="layer-btn" data-layer="1" aria-pressed="true">
                 <span class="layer-index pill-safe">L2</span>
-                <span>Control Plane &amp; MCP Proxy</span>
+                <span>Outside Key &amp; Cabinet</span>
               </button>
               <button type="button" class="layer-btn" data-layer="2" aria-pressed="false">
                 <span class="layer-index pill-risk">L3</span>
-                <span>Firecracker microVM</span>
+                <span>Glass Apartment Unit</span>
               </button>
               <button type="button" class="layer-btn" data-layer="3" aria-pressed="false">
                 <span class="layer-index pill-warn">L4</span>
-                <span>Outbound Internet / Egress</span>
+                <span>Mail Window &amp; Packets</span>
               </button>
             </div>
 
             <hr class="divider">
 
+            <p class="hud-eyebrow">
+              <span>Live Diorama Actions</span>
+              <span>Interactive</span>
+            </p>
+            <div class="gate-controls">
+              <button type="button" id="gate-action-btn" class="action-btn action-btn--risk" aria-pressed="false">
+                <span id="gate-action-label">Trigger Risky Action</span>
+                <span class="action-pill" id="gate-action-pill">Arm</span>
+              </button>
+              <button type="button" id="takeover-btn" class="action-btn action-btn--takeover" aria-pressed="false">
+                <span>Human Takeover</span>
+                <span class="action-pill" id="takeover-pill">Off</span>
+              </button>
+            </div>
+
             <div class="control-row">
               <label for="explode-slider" class="control-label">
-                <span>Explode Separation</span>
-                <span id="explode-val">55%</span>
+                <span>Lift Dome &amp; Explode</span>
+                <span id="explode-val">15%</span>
               </label>
-              <input id="explode-slider" type="range" min="0" max="100" value="55">
+              <input id="explode-slider" type="range" min="0" max="100" value="15">
             </div>
 
             <div class="utility-btns">
@@ -1338,54 +1562,63 @@
               <button type="button" id="reset-view-btn" class="btn-subtle">Reset View</button>
             </div>
 
-            <div class="flow-legend" aria-label="Data flow path legend">
+            <div class="flow-legend" aria-label="Object metaphor legend">
               <div class="legend-item">
-                <span class="legend-line" style="background: var(--accent-safe);" aria-hidden="true"></span>
-                <span>Out-of-band MCP OAuth (bypasses VM)</span>
+                <span class="legend-swatch" style="background: #C99A3B;" aria-hidden="true"></span>
+                <span>Brass key outside glass = MCP OAuth</span>
               </div>
               <div class="legend-item">
-                <span class="legend-line" style="background: var(--accent-risk);" aria-hidden="true"></span>
-                <span>Browser / CLI egress from shared VM</span>
+                <span class="legend-swatch" style="background: #A82B2B;" aria-hidden="true"></span>
+                <span>Paper airplanes = Outbound egress</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch" style="background: #4C4A45;" aria-hidden="true"></span>
+                <span>Sealed cabinet vs. open binder = Memory vs. Skill</span>
               </div>
             </div>
           </aside>
 
           <!-- Center 3D Viewport -->
-          <div class="canvas-stage" aria-label="Interactive 3D exploded architectural diagram">
+          <div class="canvas-stage" aria-label="Interactive 3D architectural diorama">
             <div class="stage-top-bar">
               <span class="mode-readout" id="stage-mode-label">Mode: Personal Bot</span>
-              <span class="stage-chip" id="stage-scroll-chip">Layer Separation: Active</span>
+              <span class="stage-status-chip" id="stage-scroll-chip">Window Open &middot; Free Egress</span>
             </div>
 
-            <canvas id="scene-canvas" aria-label="3D model of Grok Bot trust boundaries. Use layer selector buttons in the controls panel for keyboard inspection."></canvas>
+            <canvas id="scene-canvas" aria-label="3D tabletop diorama showing a glass apartment room, an outside brass keychain, a hinged mail window with paper airplanes, a parking-gate barrier, a desk lamp, and a sealed filing cabinet. Use the Inspect Objects buttons for keyboard navigation."></canvas>
+
+            <div id="approve-toast" class="stage-approve-toast" role="status" aria-live="polite">
+              <span>Boom barrier lowered &mdash; packet paused</span>
+              <button type="button" id="toast-approve-btn" class="toast-approve-btn">Approve</button>
+            </div>
 
             <!-- Graceful CSS fallback if WebGL or Three.js fails -->
             <div id="css-fallback" class="css-fallback" aria-label="Isometric architecture diagram fallback">
               <button type="button" class="fb-layer fb-layer--safe" data-layer="0" aria-pressed="false">
                 <span class="status-pill pill-safe">L1 &middot; Safe</span>
-                <strong> User Device &amp; Live Takeover Terminal</strong><br>
-                <small style="color: var(--ink-secondary);">Human-in-the-loop MFA, 2FA, and CAPTCHA handoff</small>
+                <strong> Desk Lamp, Chair &amp; Gate Arm</strong><br>
+                <small style="color: var(--ink-secondary);">Human-in-the-loop takeover &amp; approval barrier</small>
               </button>
               <button type="button" class="fb-layer fb-layer--safe" data-layer="1" aria-pressed="true">
                 <span class="status-pill pill-safe">L2 &middot; Safe</span>
-                <strong> SpaceXSI Control Plane &amp; MCP Proxy</strong><br>
-                <small style="color: var(--ink-secondary);">Out-of-band OAuth injection isolated from VM</small>
+                <strong> Outside Brass Key &amp; Sealed Cabinet</strong><br>
+                <small style="color: var(--ink-secondary);">MCP OAuth stays outside; memory cabinet stays locked</small>
               </button>
               <button type="button" class="fb-layer fb-layer--risk" data-layer="2" aria-pressed="false">
                 <span class="status-pill pill-risk">L3 &middot; Shared</span>
-                <strong> Dedicated Firecracker microVM</strong><br>
-                <small style="color: var(--ink-secondary);">Shared filesystem, browser sessions, cookies &amp; CLI secrets</small>
+                <strong> Glass Terrarium / Apartment Unit</strong><br>
+                <small style="color: var(--ink-secondary);">Dedicated Firecracker microVM with shared desk &amp; disk</small>
               </button>
               <button type="button" class="fb-layer fb-layer--warn" data-layer="3" aria-pressed="false">
                 <span class="status-pill pill-warn">L4 &middot; Egress</span>
-                <strong> Outbound Internet &amp; External Services</strong><br>
-                <small style="color: var(--ink-secondary);">Open default egress vs. Enterprise TLS proxy ring</small>
+                <strong> Hinged Mail Window &amp; Paper Airplanes</strong><br>
+                <small style="color: var(--ink-secondary);">Open default egress vs. Enterprise shutter screen</small>
               </button>
             </div>
 
             <div class="stage-caption">
-              <span class="stage-chip">Drag to orbit &middot; Click any slab to inspect</span>
-              <span class="stage-chip" id="renderer-status">Studio 3D Ready</span>
+              <span class="stage-chip">Drag to orbit &middot; Click objects to inspect</span>
+              <span class="stage-chip" id="renderer-status">Loading 3D Studio&hellip;</span>
             </div>
           </div>
 
@@ -1400,6 +1633,7 @@
               </div>
               <span id="detail-badge" class="status-pill pill-safe">Isolated</span>
             </div>
+            <div id="detail-metaphor" class="detail-metaphor">Metaphor: Brass Keychain Outside Glass + Sealed Cabinet</div>
             <p id="detail-summary" class="detail-summary"></p>
             <ul id="detail-list" class="detail-list"></ul>
             <div class="mode-impact-box">
@@ -1407,6 +1641,30 @@
               <span id="mode-impact-text"></span>
             </div>
           </aside>
+        </div>
+
+        <!-- Everyday Metaphor Quick Cards -->
+        <div class="metaphor-strip" aria-label="Physical metaphor guide">
+          <button type="button" class="metaphor-card" data-jump-layer="2">
+            <div class="metaphor-kicker">Firecracker microVM</div>
+            <strong>Glass Terrarium Unit</strong>
+            <span>One sealed room per user. Inside: a shared desk, chair, and monitor—multiple Bots share the same workspace.</span>
+          </button>
+          <button type="button" class="metaphor-card" data-jump-layer="1">
+            <div class="metaphor-kicker">Out-of-Band MCP</div>
+            <strong>Key on an Outside Hook</strong>
+            <span>The master brass key hangs outside the glass case beside a steel deposit box, pulsing when an action runs.</span>
+          </button>
+          <button type="button" class="metaphor-card" data-jump-layer="3">
+            <div class="metaphor-kicker">Default-Open Egress</div>
+            <strong>Window &amp; Paper Airplanes</strong>
+            <span>Swung open by default so packets drift out freely. Enterprise closes a slatted shutter to sort traffic first.</span>
+          </button>
+          <button type="button" class="metaphor-card" data-jump-layer="0">
+            <div class="metaphor-kicker">Approval &amp; Takeover</div>
+            <strong>Gate Arm &amp; Desk Lamp</strong>
+            <span>A striped boom barrier pauses risky actions. Human Takeover warms the desk lamp amber and slides the chair in.</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1418,7 +1676,7 @@
           <div>
             <h2>4-Pillar Security &amp; Architecture Teardown</h2>
             <p class="section-sub">
-              Scroll through the pillars to progressively separate the 3D trust-boundary stack above, or filter and expand individual evidence cards below.
+              Scroll past this section to lift the glass dome and slide the filing cabinet aside in the diorama, or filter and expand individual evidence cards below.
             </p>
           </div>
           <span class="status-pill pill-neutral" id="visible-count">14 findings</span>
@@ -1521,32 +1779,28 @@
     </div>
   </footer>
 
-  <!-- Pinned HTTPS CDNs -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <!-- Pinned HTTPS GSAP + ScrollTrigger CDNs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
+  <!-- Core UI Hydration & State Bridge (runs independently of 3D CDN) -->
   <script>
     (function () {
       'use strict';
 
-      /* ================================================================
-         1. GROUND-TRUTH DATA (strictly from docs/content-data.md)
-         ================================================================ */
       const LAYERS = [
         {
           id: 0,
           code: 'Layer 1 of 4',
           name: 'User Device & Live Takeover Terminal',
-          shortLabel: 'L1 · USER DEVICE & TAKEOVER',
+          metaphor: 'Metaphor: Desk Lamp, Wooden Chair & Boom Barrier',
           badge: 'Isolated',
           badgeClass: 'pill-safe',
-          colorHex: '#1F6F54',
           summary: 'Human-in-the-loop control surface handling passwords, 2FA codes, CAPTCHAs, and sensitive confirmations via live computer takeover.',
           bullets: [
             { label: 'MFA & CAPTCHAs', text: 'Uses live computer takeover so passwords, 2FA codes, and CAPTCHAs stay under human control.' },
             { label: 'Payment Walls', text: 'Checkout walls fall back to human takeover; no published merchant-style purchase protection for Bot errors.' },
-            { label: 'Drafting Default', text: 'Approval gates cover sending messages, publishing, deleting data, purchasing, or modifying production systems.' }
+            { label: 'Approval Gate', text: 'The striped boom barrier pauses risky sends, publishes, deletions, or purchases until approved.' }
           ],
           impacts: {
             personal: 'Owner authenticates via Cursor SSO/SCIM and retains manual takeover control for MFA and checkout steps.',
@@ -1558,60 +1812,57 @@
           id: 1,
           code: 'Layer 2 of 4',
           name: 'SpaceXSI Control Plane & Out-of-Band MCP Proxy',
-          shortLabel: 'L2 · CONTROL PLANE & MCP PROXY',
+          metaphor: 'Metaphor: Outside Brass Keychain & Sealed Cabinet',
           badge: 'Isolated',
           badgeClass: 'pill-safe',
-          colorHex: '#1F6F54',
-          summary: 'Agent harness hosted outside the VM. Injects OAuth tokens out-of-band for MCP connectors (Gmail, GitHub, Slack) so raw tokens never enter the microVM.',
+          summary: 'Agent harness hosted outside the glass room. Raw MCP OAuth tokens hang outside on a brass hook by a deposit box—never inside the VM—while black-box memory sits locked in the matte filing cabinet.',
           bullets: [
-            { label: 'OAuth Token Isolation', text: 'For MCP connectors, SpaceXSI servers inject OAuth tokens out-of-band outside the VM.' },
-            { label: 'Persistent Memory', text: 'Stored on SpaceXSI servers separate from the VM — no native UI to inspect, diff, version-control, correct, or export.' },
-            { label: 'Pre-Execution Hooks', text: 'Enterprise plans add Auto-review and Inference Hooks (Allow/Block server verdicts) before execution.' }
+            { label: 'OAuth Key Outside', text: 'For MCP connectors (Gmail, GitHub, Slack), SpaceXSI servers inject OAuth tokens out-of-band outside the VM.' },
+            { label: 'Black-Box Memory', text: 'The sealed cabinet represents persistent memory on SpaceXSI servers: no native UI to inspect, diff, version-control, correct, or export.' },
+            { label: 'Readable Skills Binder', text: 'Unlike retained memory, the open binder represents drafted Skills that can be reviewed before scheduling.' }
           ],
           impacts: {
             personal: 'Injects the individual owner’s personal OAuth tokens out-of-band for connected MCP tools.',
             team: 'Uses team-approved context, tools, and memory rather than impersonating each message requester’s OAuth identity.',
-            enterprise: 'Admins lock non-essential MCP connectors to read-only and enforce Inference Hook verdicts server-side.'
+            enterprise: 'Admins lock non-essential MCP connectors to read-only (padlock collar) and enforce Inference Hook verdicts server-side.'
           }
         },
         {
           id: 2,
           code: 'Layer 3 of 4',
           name: 'Dedicated Firecracker microVM',
-          shortLabel: 'L3 · FIRECRACKER MICROVM',
+          metaphor: 'Metaphor: Frosted-Glass Apartment Display Case',
           badge: 'Shared VM',
           badgeClass: 'pill-risk',
-          colorHex: '#A82B2B',
-          summary: 'Cloud computer where browser sessions, cookies, and CLI credentials live directly on durable storage. Separate Bots per user are a UX abstraction, not a security boundary.',
+          summary: 'A dedicated miniature room per user where browser sessions, cookies, and CLI credentials live on the same desk and disk. Separate Bots are a UX abstraction, not separate apartments.',
           bullets: [
-            { label: 'Shared Blast Radius', text: 'All Bots on one account share the same filesystem, browser sessions, cookies, and CLI credentials (one screen per Bot).' },
-            { label: 'Cross-Member Boundary', text: 'Each member gets one dedicated Firecracker microVM; one member cannot reach another member’s microVM.' },
+            { label: 'Shared Blast Radius', text: 'All Bots on one account share the same filesystem, browser sessions, cookies, and CLI credentials (separate screen per Bot).' },
+            { label: 'Cross-Member Boundary', text: 'Each member gets one dedicated Firecracker microVM; one member cannot reach another member’s glass unit.' },
             { label: 'Multi-Agent Handoffs', text: '2–6 Bots coordinate in shared group chats without published deterministic file locks or distributed mutexes.' }
           ],
           impacts: {
-            personal: '1 microVM with 3 sub-screens sharing a single durable disk across every Bot on your account.',
-            team: 'Swaps to 1 shared dedicated team computer fed by Slack channels and group chats.',
-            enterprise: 'Encased by a custom TLS-inspecting proxy shield and Inference Hook gate deployed via Team Setup Scripts.'
+            personal: '1 glass unit with 3 workspace views sharing a single desk and durable disk across every Bot on your account.',
+            team: 'Swaps to 1 shared dedicated team room fed by Slack channels and group-chat tiles.',
+            enterprise: 'Wrapped with Team Setup Scripts for custom proxy/networking clients and stricter server-side hooks.'
           }
         },
         {
           id: 3,
           code: 'Layer 4 of 4',
           name: 'Outbound Internet & External Services',
-          shortLabel: 'L4 · OUTBOUND EGRESS',
+          metaphor: 'Metaphor: Hinged Mail Window & Paper Airplanes',
           badge: 'Open Default',
           badgeClass: 'pill-warn',
-          colorHex: '#A35C00',
-          summary: 'External APIs, legacy web apps, and MCP destinations. Default plans grant unrestricted outbound internet access directly from the VM.',
+          summary: 'External APIs, legacy web apps, and MCP destinations. Default plans leave the side window swung open so paper-airplane packets drift freely out.',
           bullets: [
-            { label: 'Default Egress', text: 'Unrestricted outbound internet access from the VM on default plans.' },
-            { label: 'Enterprise Controls', text: 'Domain allowlists plus custom TLS-inspecting proxies or networking clients (e.g., Tailscale) via Team Setup Scripts.' },
+            { label: 'Default Egress', text: 'Unrestricted outbound internet access from the VM on default plans (window open, red mailbox flag raised).' },
+            { label: 'Enterprise Shutter', text: 'Network Controls (domain allowlists) plus custom TLS-inspecting proxies slide a protective shutter over the window.' },
             { label: 'Inspection Gap', text: 'Public docs do not specify native eBPF or L7 inspection against bodiless GET/HEAD/OPTIONS exfiltration, DNS tunneling, or query-param leakage.' }
           ],
           impacts: {
-            personal: 'Browser and CLI traffic egresses directly to external services without a built-in domain allowlist.',
-            team: 'Shared team workspace routes outbound browser/CLI requests directly unless configured on Enterprise.',
-            enterprise: 'TLS-inspecting proxy ring clamps outbound traffic to allowlisted domains and structured MCP paths.'
+            personal: 'Browser and CLI traffic leaves straight through the open window with no built-in domain allowlist.',
+            team: 'Shared team workspace sends outbound requests directly unless configured on Enterprise.',
+            enterprise: 'Slatted shutter closes over the window; allowlisted packets pass neatly while unapproved traffic is screened.'
           }
         }
       ];
@@ -1620,7 +1871,7 @@
         personal: {
           label: 'Mode: Personal Bot',
           short: 'Personal',
-          chip: '1 microVM · 3 sub-screens · 1 durable disk',
+          chip: 'Window Open · Free Egress',
           layer2Badge: 'Shared VM',
           layer2Class: 'pill-risk',
           layer3Badge: 'Open Default',
@@ -1629,7 +1880,7 @@
         team: {
           label: 'Mode: Team Bot',
           short: 'Team',
-          chip: 'Shared team computer · Group chat feeds',
+          chip: 'Shared Team Room · Group Chats',
           layer2Badge: 'Shared Team',
           layer2Class: 'pill-risk',
           layer3Badge: 'Open Default',
@@ -1638,8 +1889,8 @@
         enterprise: {
           label: 'Mode: Enterprise Hardened',
           short: 'Enterprise',
-          chip: 'TLS Proxy Shield + Inference Hook Gate active',
-          layer2Badge: 'Proxied VM',
+          chip: 'Shutter Closed · Key Locked',
+          layer2Badge: 'Scoped VM',
           layer2Class: 'pill-safe',
           layer3Badge: 'Allowlisted',
           layer3Class: 'pill-safe'
@@ -1812,35 +2063,39 @@
         { id: 'c6', tag: 'Skills · Secrets', text: 'Audit drafted Skills before promotion to scheduled Routines; avoid storing raw credentials in the VM browser.' }
       ];
 
-      /* ================================================================
-         2. STATE & UI HELPERS
-         ================================================================ */
       const STORAGE_KEY = 'grokbot_teardown_checklist_v1';
-      let currentMode = 'personal';
-      let selectedLayer = 1;
-      let explodeFactor = 0.55; // 0..1
-      let flowPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let checklistState = {};
-
-      try {
-        checklistState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
-      } catch (e) {
-        checklistState = {};
-      }
-
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+      const state = {
+        mode: 'personal',
+        selectedLayer: 1,
+        explodeFactor: 0.15,
+        flowPaused: prefersReducedMotion,
+        gateBlocked: false,
+        humanTakeover: false,
+        checklist: {}
+      };
+
+      try {
+        state.checklist = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+      } catch (e) {
+        state.checklist = {};
+      }
+
+      let sceneApi = null;
+
       function updateDetailPanel() {
-        const layer = LAYERS[selectedLayer];
-        const meta = MODE_META[currentMode];
+        const layer = LAYERS[state.selectedLayer];
+        const meta = MODE_META[state.mode];
         document.getElementById('detail-layer-code').textContent = layer.code;
         document.getElementById('detail-title').textContent = layer.name;
-        const badgeEl = document.getElementById('detail-badge');
+        document.getElementById('detail-metaphor').textContent = layer.metaphor;
 
-        if (selectedLayer === 2) {
+        const badgeEl = document.getElementById('detail-badge');
+        if (state.selectedLayer === 2) {
           badgeEl.textContent = meta.layer2Badge;
           badgeEl.className = 'status-pill ' + meta.layer2Class;
-        } else if (selectedLayer === 3) {
+        } else if (state.selectedLayer === 3) {
           badgeEl.textContent = meta.layer3Badge;
           badgeEl.className = 'status-pill ' + meta.layer3Class;
         } else {
@@ -1861,31 +2116,70 @@
         });
 
         document.getElementById('mode-impact-label').textContent = meta.label + ' Impact';
-        document.getElementById('mode-impact-text').textContent = layer.impacts[currentMode];
+        document.getElementById('mode-impact-text').textContent = layer.impacts[state.mode];
 
-        // Sync buttons (sidebar + CSS fallback)
         document.querySelectorAll('.layer-btn, .fb-layer').forEach((btn) => {
-          const idx = Number(btn.dataset.layer);
-          btn.setAttribute('aria-pressed', idx === selectedLayer ? 'true' : 'false');
+          btn.setAttribute('aria-pressed', Number(btn.dataset.layer) === state.selectedLayer ? 'true' : 'false');
         });
+      }
+
+      function updateStatusChip() {
+        const chip = document.getElementById('stage-scroll-chip');
+        chip.classList.remove('is-alert', 'is-takeover');
+        if (state.gateBlocked) {
+          chip.textContent = 'Gate Lowered · Awaiting Approval';
+          chip.classList.add('is-alert');
+        } else if (state.humanTakeover) {
+          chip.textContent = 'Human Takeover · Desk Lamp Amber';
+          chip.classList.add('is-takeover');
+        } else {
+          chip.textContent = MODE_META[state.mode].chip;
+        }
       }
 
       function updateModeUI() {
-        const meta = MODE_META[currentMode];
+        const meta = MODE_META[state.mode];
         document.getElementById('stage-mode-label').textContent = meta.label;
         document.getElementById('active-mode-short').textContent = meta.short;
-        document.getElementById('stage-scroll-chip').textContent = meta.chip;
-
         document.querySelectorAll('.mode-btn').forEach((btn) => {
-          btn.setAttribute('aria-pressed', btn.dataset.mode === currentMode ? 'true' : 'false');
+          btn.setAttribute('aria-pressed', btn.dataset.mode === state.mode ? 'true' : 'false');
         });
-
+        updateStatusChip();
         updateDetailPanel();
       }
 
-      /* ================================================================
-         3. RENDER TEARDOWN CARDS & CHECKLIST
-         ================================================================ */
+      function updateGateUI() {
+        const btn = document.getElementById('gate-action-btn');
+        const label = document.getElementById('gate-action-label');
+        const pill = document.getElementById('gate-action-pill');
+        const toast = document.getElementById('approve-toast');
+
+        if (state.gateBlocked) {
+          btn.classList.remove('action-btn--risk');
+          btn.classList.add('action-btn--approve');
+          btn.setAttribute('aria-pressed', 'true');
+          label.textContent = 'Approve Action';
+          pill.textContent = 'Paused';
+          toast.classList.add('is-visible');
+        } else {
+          btn.classList.remove('action-btn--approve');
+          btn.classList.add('action-btn--risk');
+          btn.setAttribute('aria-pressed', 'false');
+          label.textContent = 'Trigger Risky Action';
+          pill.textContent = 'Arm';
+          toast.classList.remove('is-visible');
+        }
+        updateStatusChip();
+      }
+
+      function updateTakeoverUI() {
+        const btn = document.getElementById('takeover-btn');
+        const pill = document.getElementById('takeover-pill');
+        btn.setAttribute('aria-pressed', state.humanTakeover ? 'true' : 'false');
+        pill.textContent = state.humanTakeover ? 'On' : 'Off';
+        updateStatusChip();
+      }
+
       function renderCards() {
         const grid = document.getElementById('cards-grid');
         grid.innerHTML = '';
@@ -1922,10 +2216,8 @@
             toggleBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
             bodyEl.hidden = expanded;
           });
-
           grid.appendChild(article);
         });
-
         updateFilterCount('all');
         setupCardReveal();
       }
@@ -1944,7 +2236,7 @@
         const container = document.getElementById('checklist-items');
         container.innerHTML = '';
         CHECKLIST_ITEMS.forEach((item) => {
-          const checked = Boolean(checklistState[item.id]);
+          const checked = Boolean(state.checklist[item.id]);
           const row = document.createElement('div');
           row.className = 'check-row';
 
@@ -1963,11 +2255,9 @@
           tag.textContent = item.tag;
 
           input.addEventListener('change', () => {
-            checklistState[item.id] = input.checked;
+            state.checklist[item.id] = input.checked;
             label.classList.toggle('is-checked', input.checked);
-            try {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistState));
-            } catch (e) { /* ignore storage errors */ }
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checklist)); } catch (e) {}
             updateChecklistProgress();
           });
 
@@ -1981,7 +2271,7 @@
 
       function updateChecklistProgress() {
         const total = CHECKLIST_ITEMS.length;
-        const done = CHECKLIST_ITEMS.filter((i) => Boolean(checklistState[i.id])).length;
+        const done = CHECKLIST_ITEMS.filter((i) => Boolean(state.checklist[i.id])).length;
         const pct = Math.round((done / total) * 100);
         document.getElementById('checklist-progress').value = done;
         document.getElementById('checklist-progress-text').textContent = `${done} / ${total} (${pct}%)`;
@@ -2001,28 +2291,33 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.1 });
         cards.forEach((c) => io.observe(c));
       }
 
-      /* ================================================================
-         4. EVENT WIRING (before 3D boot so controls always work)
-         ================================================================ */
-      let threeController = null;
-
+      // Wire controls immediately
       document.querySelectorAll('.mode-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          currentMode = btn.dataset.mode;
+          state.mode = btn.dataset.mode;
           updateModeUI();
-          if (threeController) threeController.setMode(currentMode);
+          if (sceneApi) sceneApi.setMode(state.mode);
         });
       });
 
       document.querySelectorAll('.layer-btn, .fb-layer').forEach((btn) => {
         btn.addEventListener('click', () => {
-          selectedLayer = Number(btn.dataset.layer);
+          state.selectedLayer = Number(btn.dataset.layer);
           updateDetailPanel();
-          if (threeController) threeController.highlightLayer(selectedLayer);
+          if (sceneApi) sceneApi.focusLayer(state.selectedLayer);
+        });
+      });
+
+      document.querySelectorAll('.metaphor-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.selectedLayer = Number(card.dataset.jumpLayer);
+          updateDetailPanel();
+          if (sceneApi) sceneApi.focusLayer(state.selectedLayer);
+          document.getElementById('model-stage').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
         });
       });
 
@@ -2033,717 +2328,1394 @@
             b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
           });
           updateFilterCount(filter);
-
-          // Gently map filter pillar to matching 3D layer
           const map = { security: 2, autonomy: 1, economics: 3, multiagent: 2 };
           if (map[filter] !== undefined) {
-            selectedLayer = map[filter];
+            state.selectedLayer = map[filter];
             updateDetailPanel();
-            if (threeController) threeController.highlightLayer(selectedLayer);
+            if (sceneApi) sceneApi.focusLayer(state.selectedLayer);
           }
         });
+      });
+
+      function setGateBlocked(blocked) {
+        state.gateBlocked = blocked;
+        updateGateUI();
+        if (sceneApi) sceneApi.setGateBlocked(blocked);
+      }
+
+      document.getElementById('gate-action-btn').addEventListener('click', () => {
+        setGateBlocked(!state.gateBlocked);
+      });
+
+      document.getElementById('toast-approve-btn').addEventListener('click', () => {
+        setGateBlocked(false);
+      });
+
+      document.getElementById('takeover-btn').addEventListener('click', () => {
+        state.humanTakeover = !state.humanTakeover;
+        updateTakeoverUI();
+        if (sceneApi) sceneApi.setHumanTakeover(state.humanTakeover);
       });
 
       const explodeSlider = document.getElementById('explode-slider');
       const explodeVal = document.getElementById('explode-val');
       explodeSlider.addEventListener('input', () => {
-        explodeFactor = Number(explodeSlider.value) / 100;
+        state.explodeFactor = Number(explodeSlider.value) / 100;
         explodeVal.textContent = explodeSlider.value + '%';
-        if (threeController) threeController.setExplode(explodeFactor, false);
+        if (sceneApi) sceneApi.setExplode(state.explodeFactor, false);
       });
 
       const toggleFlowBtn = document.getElementById('toggle-flow-btn');
-      toggleFlowBtn.textContent = flowPaused ? 'Play Flow' : 'Pause Flow';
+      toggleFlowBtn.textContent = state.flowPaused ? 'Play Flow' : 'Pause Flow';
       toggleFlowBtn.addEventListener('click', () => {
-        flowPaused = !flowPaused;
-        toggleFlowBtn.textContent = flowPaused ? 'Play Flow' : 'Pause Flow';
+        state.flowPaused = !state.flowPaused;
+        toggleFlowBtn.textContent = state.flowPaused ? 'Play Flow' : 'Pause Flow';
       });
 
       document.getElementById('reset-view-btn').addEventListener('click', () => {
-        explodeFactor = 0.55;
-        explodeSlider.value = '55';
-        explodeVal.textContent = '55%';
-        if (threeController) threeController.resetView();
+        state.explodeFactor = 0.15;
+        explodeSlider.value = '15';
+        explodeVal.textContent = '15%';
+        state.gateBlocked = false;
+        state.humanTakeover = false;
+        updateGateUI();
+        updateTakeoverUI();
+        if (sceneApi) sceneApi.resetView();
       });
 
       document.getElementById('reset-checklist-btn').addEventListener('click', () => {
-        checklistState = {};
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+        state.checklist = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         renderChecklist();
       });
 
+      // Bridge exposed to ES module 3D scene
+      window.GrokBotBridge = {
+        state,
+        prefersReducedMotion,
+        registerScene(api) {
+          sceneApi = api;
+        },
+        selectLayerFrom3D(idx) {
+          state.selectedLayer = idx;
+          updateDetailPanel();
+        },
+        toggleCabinetPulse() {
+          state.selectedLayer = 1;
+          updateDetailPanel();
+        },
+        setExplodeFromScroll(val) {
+          state.explodeFactor = val;
+          const pct = Math.round(val * 100);
+          explodeSlider.value = String(pct);
+          explodeVal.textContent = pct + '%';
+        },
+        showFallback(reason) {
+          const canvas = document.getElementById('scene-canvas');
+          const fallback = document.getElementById('css-fallback');
+          const statusEl = document.getElementById('renderer-status');
+          if (canvas) canvas.style.display = 'none';
+          if (fallback) fallback.classList.add('is-active');
+          if (statusEl) statusEl.textContent = reason || 'CSS Isometric Fallback';
+        }
+      };
+
       updateModeUI();
+      updateGateUI();
+      updateTakeoverUI();
       renderCards();
       renderChecklist();
-
-      /* ================================================================
-         5. THREE.JS 3D ISOMETRIC EXPLODED TRUST-BOUNDARY MODEL
-         ================================================================ */
-      function initThreeScene() {
-        const canvas = document.getElementById('scene-canvas');
-        const fallback = document.getElementById('css-fallback');
-        const statusEl = document.getElementById('renderer-status');
-
-        if (!window.THREE) {
-          canvas.style.display = 'none';
-          fallback.classList.add('is-active');
-          statusEl.textContent = 'CSS Isometric Fallback (CDN unavailable)';
-          return null;
-        }
-
-        let renderer;
-        try {
-          renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-        } catch (err) {
-          canvas.style.display = 'none';
-          fallback.classList.add('is-active');
-          statusEl.textContent = 'CSS Isometric Fallback (WebGL disabled)';
-          return null;
-        }
-
-        const stage = canvas.parentElement;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        renderer.outputEncoding = THREE.sRGBEncoding;
-
-        const scene = new THREE.Scene();
-        scene.fog = new THREE.Fog('#F3F2ED', 16, 34);
-
-        const camera = new THREE.PerspectiveCamera(32, stage.clientWidth / stage.clientHeight, 0.1, 80);
-        const targetCam = { radius: 13.8, theta: Math.PI / 4, phi: 1.08 };
-        const currentCam = { radius: 13.8, theta: Math.PI / 4, phi: 1.08 };
-        const lookAtTarget = new THREE.Vector3(0, 0.15, 0);
-
-        function applyCamera() {
-          const sinPhi = Math.sin(currentCam.phi);
-          camera.position.set(
-            lookAtTarget.x + currentCam.radius * sinPhi * Math.sin(currentCam.theta),
-            lookAtTarget.y + currentCam.radius * Math.cos(currentCam.phi),
-            lookAtTarget.z + currentCam.radius * sinPhi * Math.cos(currentCam.theta)
-          );
-          camera.lookAt(lookAtTarget);
-        }
-        applyCamera();
-
-        // Soft Architectural Studio Lighting
-        const hemi = new THREE.HemisphereLight('#FFFFFF', '#E5E3DA', 0.92);
-        scene.add(hemi);
-
-        const keyLight = new THREE.DirectionalLight('#FFFDF8', 0.92);
-        keyLight.position.set(7, 14, 8);
-        keyLight.castShadow = true;
-        keyLight.shadow.mapSize.width = 1024;
-        keyLight.shadow.mapSize.height = 1024;
-        keyLight.shadow.camera.near = 2;
-        keyLight.shadow.camera.far = 30;
-        const d = 7;
-        keyLight.shadow.camera.left = -d;
-        keyLight.shadow.camera.right = d;
-        keyLight.shadow.camera.top = d;
-        keyLight.shadow.camera.bottom = -d;
-        keyLight.shadow.bias = -0.0008;
-        scene.add(keyLight);
-
-        const fillLight = new THREE.DirectionalLight('#E6F0EC', 0.42);
-        fillLight.position.set(-8, 6, -6);
-        scene.add(fillLight);
-
-        // Ground shadow plane + architectural hairline grid
-        const shadowPlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(34, 34),
-          new THREE.ShadowMaterial({ opacity: 0.09, color: '#141413' })
-        );
-        shadowPlane.rotation.x = -Math.PI / 2;
-        shadowPlane.position.y = -3.35;
-        shadowPlane.receiveShadow = true;
-        scene.add(shadowPlane);
-
-        const grid = new THREE.GridHelper(22, 22, '#D7D6CF', '#E7E6DF');
-        grid.position.y = -3.34;
-        scene.add(grid);
-
-        // Root group for gentle floating & orbit feel
-        const modelRoot = new THREE.Group();
-        scene.add(modelRoot);
-
-        // Helper: create crisp CanvasTexture for etched slab labels
-        function createSlabLabelTexture(line1, line2, accentColor) {
-          const c = document.createElement('canvas');
-          c.width = 1024;
-          c.height = 128;
-          const ctx = c.getContext('2d');
-          ctx.clearRect(0, 0, c.width, c.height);
-
-          ctx.fillStyle = accentColor;
-          ctx.fillRect(24, 34, 14, 60);
-
-          ctx.fillStyle = '#141413';
-          ctx.font = '700 38px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText(line1, 56, 62);
-
-          ctx.fillStyle = '#52524E';
-          ctx.font = '500 26px -apple-system, BlinkMacSystemFont, sans-serif';
-          ctx.fillText(line2, 56, 98);
-
-          const tex = new THREE.CanvasTexture(c);
-          tex.anisotropy = 4;
-          return tex;
-        }
-
-        // Helper: build architectural frosted slab
-        const layerGroups = [];
-        const pickMeshes = [];
-        const layerBorders = [];
-        const layerSlabMats = [];
-
-        function createLayerSlab(index, width, depth, height, borderColor, fillTint, titleText, subText) {
-          const group = new THREE.Group();
-          group.userData.layerIndex = index;
-
-          const geo = new THREE.BoxGeometry(width, height, depth);
-          const mat = new THREE.MeshPhysicalMaterial({
-            color: fillTint,
-            transparent: true,
-            opacity: 0.78,
-            roughness: 0.25,
-            metalness: 0.02,
-            clearcoat: 0.22,
-            clearcoatRoughness: 0.35
-          });
-          const slab = new THREE.Mesh(geo, mat);
-          slab.castShadow = true;
-          slab.receiveShadow = true;
-          slab.userData.layerIndex = index;
-          group.add(slab);
-          pickMeshes.push(slab);
-          layerSlabMats.push(mat);
-
-          // Crisp architectural border
-          const edges = new THREE.EdgesGeometry(geo);
-          const lineMat = new THREE.LineBasicMaterial({ color: borderColor, transparent: true, opacity: 0.92 });
-          const wire = new THREE.LineSegments(edges, lineMat);
-          wire.scale.set(1.003, 1.01, 1.003);
-          group.add(wire);
-          layerBorders.push(lineMat);
-
-          // Subtle top accent frame strip
-          const stripGeo = new THREE.BoxGeometry(width - 0.16, 0.022, 0.08);
-          const stripMat = new THREE.MeshStandardMaterial({ color: borderColor, roughness: 0.4 });
-          const frontStrip = new THREE.Mesh(stripGeo, stripMat);
-          frontStrip.position.set(0, height / 2 + 0.011, depth / 2 - 0.12);
-          group.add(frontStrip);
-
-          // Front etched label plate (on top-front edge)
-          const labelTex = createSlabLabelTexture(titleText, subText, borderColor);
-          const labelMat = new THREE.MeshBasicMaterial({ map: labelTex, transparent: true, opacity: 0.95 });
-          const labelPlane = new THREE.Mesh(new THREE.PlaneGeometry(width * 0.9, 0.46), labelMat);
-          labelPlane.rotation.x = -Math.PI / 2;
-          labelPlane.position.set(0, height / 2 + 0.016, depth / 2 - 0.46);
-          group.add(labelPlane);
-
-          modelRoot.add(group);
-          layerGroups.push(group);
-          return group;
-        }
-
-        // ---- LAYER 1 (Top): User Device & Live Takeover Terminal ----
-        const l1 = createLayerSlab(
-          0, 4.9, 3.2, 0.22, '#1F6F54', '#FFFFFF',
-          'L1 · USER DEVICE & TAKEOVER',
-          'Human-in-the-loop MFA / CAPTCHA / Checkout'
-        );
-        // Minimalist laptop / terminal
-        const baseDeck = new THREE.Mesh(
-          new THREE.BoxGeometry(1.5, 0.08, 0.95),
-          new THREE.MeshStandardMaterial({ color: '#E8E7E1', roughness: 0.4, metalness: 0.1 })
-        );
-        baseDeck.position.set(-0.85, 0.15, -0.25);
-        baseDeck.castShadow = true;
-        l1.add(baseDeck);
-
-        const screenStand = new THREE.Mesh(
-          new THREE.BoxGeometry(1.42, 0.85, 0.06),
-          new THREE.MeshStandardMaterial({ color: '#141413', roughness: 0.3 })
-        );
-        screenStand.position.set(-0.85, 0.56, -0.68);
-        screenStand.rotation.x = -0.14;
-        screenStand.castShadow = true;
-        l1.add(screenStand);
-
-        const screenFace = new THREE.Mesh(
-          new THREE.PlaneGeometry(1.28, 0.7),
-          new THREE.MeshBasicMaterial({ color: '#EAF3EF' })
-        );
-        screenFace.position.set(-0.85, 0.56, -0.64);
-        screenFace.rotation.x = -0.14;
-        l1.add(screenFace);
-
-        // Human takeover token pill
-        const takeoverBeacon = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.32, 0.32, 0.14, 24),
-          new THREE.MeshStandardMaterial({ color: '#1F6F54', roughness: 0.35 })
-        );
-        takeoverBeacon.position.set(1.15, 0.18, -0.35);
-        takeoverBeacon.castShadow = true;
-        l1.add(takeoverBeacon);
-
-        // ---- LAYER 2 (Upper Mid): Control Plane & Out-of-Band MCP Proxy ----
-        const l2 = createLayerSlab(
-          1, 5.4, 3.6, 0.24, '#1F6F54', '#F8FCFA',
-          'L2 · CONTROL PLANE & MCP PROXY',
-          'Out-of-band OAuth injection (outside VM)'
-        );
-        // Agent Harness block
-        const harness = new THREE.Mesh(
-          new THREE.BoxGeometry(1.6, 0.42, 1.05),
-          new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.3 })
-        );
-        harness.position.set(-1.35, 0.33, -0.35);
-        harness.castShadow = true;
-        l2.add(harness);
-        const harnessEdge = new THREE.LineSegments(
-          new THREE.EdgesGeometry(new THREE.BoxGeometry(1.62, 0.43, 1.06)),
-          new THREE.LineBasicMaterial({ color: '#1F6F54' })
-        );
-        harnessEdge.position.copy(harness.position);
-        l2.add(harnessEdge);
-
-        // OAuth Vault cylinders (MCP)
-        const oauthMat = new THREE.MeshStandardMaterial({ color: '#1F6F54', roughness: 0.32, metalness: 0.08 });
-        [-0.05, 0.85, 1.75].forEach((xPos) => {
-          const node = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.44, 20), oauthMat);
-          node.position.set(xPos, 0.34, -0.38);
-          node.castShadow = true;
-          l2.add(node);
-        });
-
-        // Memory Black Box indicator (amber cube)
-        const memBox = new THREE.Mesh(
-          new THREE.BoxGeometry(0.68, 0.36, 0.68),
-          new THREE.MeshStandardMaterial({ color: '#A35C00', roughness: 0.45 })
-        );
-        memBox.position.set(-1.35, 0.3, -1.2);
-        memBox.castShadow = true;
-        l2.add(memBox);
-
-        // ---- LAYER 3 (Lower Mid): Firecracker microVM ----
-        const l3 = createLayerSlab(
-          2, 5.5, 3.7, 0.28, '#A82B2B', '#FCF8F7',
-          'L3 · FIRECRACKER MICROVM',
-          'Shared disk, browser sessions, cookies & CLI secrets'
-        );
-
-        // Personal Bot group: 1 durable disk + 3 sub-screens
-        const personalGroup = new THREE.Group();
-        const durableDisk = new THREE.Mesh(
-          new THREE.BoxGeometry(4.3, 0.22, 1.55),
-          new THREE.MeshStandardMaterial({ color: '#E8DBD8', roughness: 0.48 })
-        );
-        durableDisk.position.set(0, 0.25, -0.45);
-        durableDisk.castShadow = true;
-        personalGroup.add(durableDisk);
-        const diskBorder = new THREE.LineSegments(
-          new THREE.EdgesGeometry(new THREE.BoxGeometry(4.32, 0.23, 1.57)),
-          new THREE.LineBasicMaterial({ color: '#A82B2B' })
-        );
-        diskBorder.position.copy(durableDisk.position);
-        personalGroup.add(diskBorder);
-
-        [-1.35, 0, 1.35].forEach((xPos, i) => {
-          const botScreen = new THREE.Mesh(
-            new THREE.BoxGeometry(1.05, 0.62, 0.14),
-            new THREE.MeshStandardMaterial({ color: i === 1 ? '#A35C00' : '#A82B2B', roughness: 0.35 })
-          );
-          botScreen.position.set(xPos, 0.72, -0.5);
-          botScreen.castShadow = true;
-          personalGroup.add(botScreen);
-
-          const face = new THREE.Mesh(
-            new THREE.PlaneGeometry(0.88, 0.46),
-            new THREE.MeshBasicMaterial({ color: '#FFFFFF' })
-          );
-          face.position.set(xPos, 0.72, -0.42);
-          personalGroup.add(face);
-        });
-        l3.add(personalGroup);
-
-        // Team Bot group: wider shared workspace + Slack/group-chat nodes
-        const teamGroup = new THREE.Group();
-        teamGroup.visible = false;
-        const teamDesk = new THREE.Mesh(
-          new THREE.BoxGeometry(3.4, 0.56, 1.75),
-          new THREE.MeshStandardMaterial({ color: '#B34343', roughness: 0.4 })
-        );
-        teamDesk.position.set(0.45, 0.42, -0.45);
-        teamDesk.castShadow = true;
-        teamGroup.add(teamDesk);
-
-        const chatFeedMat = new THREE.MeshStandardMaterial({ color: '#A35C00', roughness: 0.38 });
-        [-0.95, -0.35, 0.25].forEach((zOff) => {
-          const bubble = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.32, 0.42), chatFeedMat);
-          bubble.position.set(-1.9, 0.55, zOff);
-          bubble.castShadow = true;
-          teamGroup.add(bubble);
-
-          const conn = new THREE.Mesh(
-            new THREE.BoxGeometry(0.75, 0.05, 0.06),
-            new THREE.MeshBasicMaterial({ color: '#A35C00' })
-          );
-          conn.position.set(-1.35, 0.48, zOff * 0.65 - 0.15);
-          teamGroup.add(conn);
-        });
-        l3.add(teamGroup);
-
-        // Enterprise Hardened Shield & Inference Hook gate around Layer 3
-        const enterpriseShield = new THREE.Group();
-        enterpriseShield.scale.set(1.06, 0.01, 1.06);
-        enterpriseShield.visible = false;
-
-        const shieldMat = new THREE.MeshPhysicalMaterial({
-          color: '#1F6F54',
-          transparent: true,
-          opacity: 0.16,
-          roughness: 0.15,
-          metalness: 0.05,
-          depthWrite: false
-        });
-        const shieldBox = new THREE.Mesh(new THREE.BoxGeometry(5.85, 1.32, 4.05), shieldMat);
-        shieldBox.position.set(0, 0.52, 0);
-        enterpriseShield.add(shieldBox);
-
-        const shieldWire = new THREE.LineSegments(
-          new THREE.EdgesGeometry(new THREE.BoxGeometry(5.86, 1.33, 4.06)),
-          new THREE.LineBasicMaterial({ color: '#1F6F54', transparent: true, opacity: 0.85 })
-        );
-        shieldWire.position.copy(shieldBox.position);
-        enterpriseShield.add(shieldWire);
-
-        // Inference Hook Gate arch
-        const gateArch = new THREE.Mesh(
-          new THREE.TorusGeometry(0.55, 0.08, 12, 32, Math.PI),
-          new THREE.MeshStandardMaterial({ color: '#1F6F54', roughness: 0.25 })
-        );
-        gateArch.position.set(0, 1.15, 0);
-        enterpriseShield.add(gateArch);
-
-        l3.add(enterpriseShield);
-
-        // ---- LAYER 4 (Bottom): Outbound Internet & External Services ----
-        const l4 = createLayerSlab(
-          3, 5.8, 4.0, 0.2, '#A35C00', '#FAF8F3',
-          'L4 · OUTBOUND INTERNET & SERVICES',
-          'Open default egress vs. Enterprise TLS proxy ring'
-        );
-
-        // External target nodes
-        const extMatSafe = new THREE.MeshStandardMaterial({ color: '#1F6F54', roughness: 0.4 });
-        const extMatRisk = new THREE.MeshStandardMaterial({ color: '#A82B2B', roughness: 0.4 });
-
-        const mcpTarget = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.26, 20), extMatSafe);
-        mcpTarget.position.set(1.85, 0.22, -0.55);
-        mcpTarget.castShadow = true;
-        l4.add(mcpTarget);
-
-        const webTarget1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.32), extMatRisk);
-        webTarget1.position.set(-1.75, 0.36, -0.45);
-        webTarget1.castShadow = true;
-        l4.add(webTarget1);
-
-        const webTarget2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.28), extMatRisk);
-        webTarget2.position.set(-0.25, 0.34, -0.78);
-        webTarget2.castShadow = true;
-        l4.add(webTarget2);
-
-        // Enterprise TLS-Inspecting Proxy Ring on Layer 4
-        const proxyRing = new THREE.Mesh(
-          new THREE.TorusGeometry(2.55, 0.09, 14, 64),
-          new THREE.MeshStandardMaterial({ color: '#1F6F54', roughness: 0.25, transparent: true, opacity: 0.0 })
-        );
-        proxyRing.rotation.x = Math.PI / 2;
-        proxyRing.position.set(0, 0.38, 0);
-        l4.add(proxyRing);
-
-        /* ---- Vertical Layer Positioning (Explode Animation) ---- */
-        const compactY = [1.55, 0.65, -0.35, -1.35];
-        const explodedY = [3.15, 1.15, -0.85, -2.75];
-
-        function applyExplodeY(t, immediate) {
-          for (let i = 0; i < 4; i++) {
-            const targetY = compactY[i] + (explodedY[i] - compactY[i]) * t;
-            if (!immediate && window.gsap && !prefersReducedMotion) {
-              gsap.to(layerGroups[i].position, { y: targetY, duration: 0.55, ease: 'power2.out', overwrite: 'auto' });
-            } else {
-              layerGroups[i].position.y = targetY;
-            }
-          }
-        }
-        applyExplodeY(explodeFactor, true);
-
-        /* ---- Animated Data-Flow Pulses (CatmullRomCurve3) ---- */
-        const pulses = [];
-
-        function makeFlowPath(points, colorHex, speed, count, isDirectRisk) {
-          const curve = new THREE.CatmullRomCurve3(points);
-          const tubeGeo = new THREE.TubeGeometry(curve, 44, 0.022, 8, false);
-          const tubeMat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.36 });
-          const tube = new THREE.Mesh(tubeGeo, tubeMat);
-          modelRoot.add(tube);
-
-          const sphereGeo = new THREE.SphereGeometry(0.088, 16, 16);
-          const sphereMat = new THREE.MeshBasicMaterial({ color: colorHex });
-          const spheres = [];
-          for (let i = 0; i < count; i++) {
-            const sp = new THREE.Mesh(sphereGeo, sphereMat);
-            modelRoot.add(sp);
-            spheres.push(sp);
-          }
-
-          pulses.push({
-            curve, tube, tubeMat, spheres, speed, isDirectRisk,
-            offsetStep: 1 / count,
-            phase: Math.random()
-          });
-        }
-
-        // Safe out-of-band MCP OAuth path: L1 -> L2 -> bypasses L3 on outer right -> L4 safe node
-        const safePoints = () => [
-          new THREE.Vector3(1.15, layerGroups[0].position.y + 0.25, -0.35),
-          new THREE.Vector3(1.75, layerGroups[1].position.y + 0.35, -0.38),
-          new THREE.Vector3(3.15, (layerGroups[1].position.y + layerGroups[2].position.y) * 0.5, -0.45),
-          new THREE.Vector3(3.1, layerGroups[2].position.y, -0.5),
-          new THREE.Vector3(1.85, layerGroups[3].position.y + 0.26, -0.55)
-        ];
-
-        // Risky browser/CLI egress path leaving L3 directly -> L4 left nodes
-        const riskPoints1 = () => [
-          new THREE.Vector3(-1.35, layerGroups[2].position.y + 0.15, -0.5),
-          new THREE.Vector3(-1.85, (layerGroups[2].position.y + layerGroups[3].position.y) * 0.5, -0.48),
-          new THREE.Vector3(-1.75, layerGroups[3].position.y + 0.36, -0.45)
-        ];
-        const riskPoints2 = () => [
-          new THREE.Vector3(0.0, layerGroups[2].position.y + 0.15, -0.5),
-          new THREE.Vector3(-0.15, (layerGroups[2].position.y + layerGroups[3].position.y) * 0.5, -0.68),
-          new THREE.Vector3(-0.25, layerGroups[3].position.y + 0.34, -0.78)
-        ];
-
-        makeFlowPath(safePoints(), '#1F6F54', 0.24, 3, false);
-        makeFlowPath(riskPoints1(), '#A82B2B', 0.34, 2, true);
-        makeFlowPath(riskPoints2(), '#A35C00', 0.29, 2, true);
-
-        function rebuildPulseCurves() {
-          const builders = [safePoints, riskPoints1, riskPoints2];
-          pulses.forEach((p, i) => {
-            p.curve = new THREE.CatmullRomCurve3(builders[i]());
-            p.tube.geometry.dispose();
-            p.tube.geometry = new THREE.TubeGeometry(p.curve, 44, 0.022, 8, false);
-          });
-        }
-
-        function setMode(mode) {
-          personalGroup.visible = mode === 'personal' || mode === 'enterprise';
-          teamGroup.visible = mode === 'team';
-
-          const isEnt = mode === 'enterprise';
-          if (isEnt) {
-            enterpriseShield.visible = true;
-            if (window.gsap && !prefersReducedMotion) {
-              gsap.to(enterpriseShield.scale, { x: 1, y: 1, z: 1, duration: 0.6, ease: 'back.out(1.2)' });
-              gsap.to(proxyRing.material, { opacity: 0.88, duration: 0.55 });
-            } else {
-              enterpriseShield.scale.set(1, 1, 1);
-              proxyRing.material.opacity = 0.88;
-            }
-            layerBorders[2].color.set('#1F6F54');
-            layerBorders[3].color.set('#1F6F54');
-            pulses.forEach((p) => {
-              if (p.isDirectRisk) {
-                p.tubeMat.opacity = 0.14;
-                p.spheres.forEach((s) => s.material.color.set('#A35C00'));
-              }
-            });
-          } else {
-            if (window.gsap && !prefersReducedMotion) {
-              gsap.to(enterpriseShield.scale, {
-                x: 1.06, y: 0.01, z: 1.06, duration: 0.4, ease: 'power2.in',
-                onComplete: () => { if (currentMode !== 'enterprise') enterpriseShield.visible = false; }
-              });
-              gsap.to(proxyRing.material, { opacity: 0, duration: 0.35 });
-            } else {
-              enterpriseShield.visible = false;
-              proxyRing.material.opacity = 0;
-            }
-            layerBorders[2].color.set('#A82B2B');
-            layerBorders[3].color.set('#A35C00');
-            pulses.forEach((p, idx) => {
-              if (p.isDirectRisk) {
-                p.tubeMat.opacity = 0.38;
-                p.spheres.forEach((s) => s.material.color.set(idx === 1 ? '#A82B2B' : '#A35C00'));
-              }
-            });
-          }
-        }
-
-        function highlightLayer(idx) {
-          layerSlabMats.forEach((mat, i) => {
-            mat.opacity = i === idx ? 0.94 : 0.64;
-          });
-          layerBorders.forEach((b, i) => {
-            b.opacity = i === idx ? 1 : 0.5;
-          });
-        }
-        highlightLayer(selectedLayer);
-
-        /* ---- Pointer Drag Orbit + Raycast Hover / Click ---- */
-        let isDragging = false;
-        let pointerMoved = false;
-        let prevX = 0;
-        let prevY = 0;
-        const raycaster = new THREE.Raycaster();
-        const pointerNDC = new THREE.Vector2();
-
-        function updatePointerNDC(ev) {
-          const rect = canvas.getBoundingClientRect();
-          pointerNDC.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-          pointerNDC.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-        }
-
-        canvas.addEventListener('pointerdown', (ev) => {
-          isDragging = true;
-          pointerMoved = false;
-          prevX = ev.clientX;
-          prevY = ev.clientY;
-          canvas.classList.add('is-dragging');
-        });
-
-        window.addEventListener('pointermove', (ev) => {
-          if (isDragging) {
-            const dx = ev.clientX - prevX;
-            const dy = ev.clientY - prevY;
-            if (Math.abs(dx) + Math.abs(dy) > 3) pointerMoved = true;
-            prevX = ev.clientX;
-            prevY = ev.clientY;
-            targetCam.theta -= dx * 0.008;
-            targetCam.phi = Math.max(0.45, Math.min(1.42, targetCam.phi - dy * 0.007));
-          } else {
-            updatePointerNDC(ev);
-            raycaster.setFromCamera(pointerNDC, camera);
-            const hits = raycaster.intersectObjects(pickMeshes, false);
-            canvas.classList.toggle('is-hovering', hits.length > 0);
-          }
-        });
-
-        window.addEventListener('pointerup', (ev) => {
-          if (!isDragging) return;
-          isDragging = false;
-          canvas.classList.remove('is-dragging');
-          if (!pointerMoved) {
-            updatePointerNDC(ev);
-            raycaster.setFromCamera(pointerNDC, camera);
-            const hits = raycaster.intersectObjects(pickMeshes, false);
-            if (hits.length > 0) {
-              selectedLayer = hits[0].object.userData.layerIndex;
-              updateDetailPanel();
-              highlightLayer(selectedLayer);
-            }
-          }
-        });
-
-        function handleResize() {
-          const w = stage.clientWidth;
-          const h = stage.clientHeight;
-          if (!w || !h) return;
-          const aspect = w / h;
-          camera.aspect = aspect;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h, false);
-          const idealRadius = aspect < 1.0 ? 18.4 : 13.8;
-          targetCam.radius = idealRadius;
-          currentCam.radius = idealRadius;
-        }
-        window.addEventListener('resize', handleResize);
-        handleResize();
-
-        // Animation loop
-        let lastTime = performance.now();
-        let lastExplodeSignature = '';
-        function animate(now) {
-          requestAnimationFrame(animate);
-          const dt = Math.min((now - lastTime) / 1000, 0.05);
-          lastTime = now;
-
-          // Smooth camera damping
-          currentCam.theta += (targetCam.theta - currentCam.theta) * 0.09;
-          currentCam.phi += (targetCam.phi - currentCam.phi) * 0.09;
-          currentCam.radius += (targetCam.radius - currentCam.radius) * 0.09;
-          applyCamera();
-
-          // Rebuild curve geometry only when layer Y positions change
-          const sig = layerGroups.map((g) => g.position.y.toFixed(2)).join(',');
-          if (sig !== lastExplodeSignature) {
-            lastExplodeSignature = sig;
-            rebuildPulseCurves();
-          }
-
-          // Animate data-flow spheres
-          pulses.forEach((p) => {
-            if (!flowPaused) {
-              p.phase = (p.phase + dt * p.speed) % 1;
-            }
-            p.spheres.forEach((sp, idx) => {
-              const t = (p.phase + idx * p.offsetStep) % 1;
-              p.curve.getPointAt(t, sp.position);
-            });
-          });
-
-          // Subtle rotation for outbound nodes
-          if (!flowPaused) {
-            webTarget1.rotation.y += dt * 0.6;
-            webTarget2.rotation.y -= dt * 0.45;
-          }
-
-          renderer.render(scene, camera);
-        }
-        requestAnimationFrame(animate);
-
-        // GSAP ScrollTrigger choreography (explode layers as user scrolls teardown)
-        if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
-          gsap.registerPlugin(ScrollTrigger);
-          ScrollTrigger.create({
-            trigger: '#teardown-grid',
-            start: 'top 90%',
-            end: 'bottom 45%',
-            scrub: 0.6,
-            onUpdate: (self) => {
-              const mapped = 0.25 + self.progress * 0.75;
-              explodeFactor = mapped;
-              explodeSlider.value = String(Math.round(mapped * 100));
-              explodeVal.textContent = Math.round(mapped * 100) + '%';
-              applyExplodeY(mapped, true);
-            }
-          });
-        }
-
-        statusEl.textContent = '3D Studio · WebGL Active';
-
-        return {
-          setMode,
-          highlightLayer,
-          setExplode: (t, immediate) => applyExplodeY(t, immediate),
-          resetView: () => {
-            targetCam.theta = Math.PI / 4;
-            targetCam.phi = 1.08;
-            targetCam.radius = 13.8;
-            applyExplodeY(0.55, false);
-          }
-        };
+    })();
+  </script>
+
+  <!-- ES Module Three.js Diorama (Everyday Physical Metaphors) -->
+  <script type="module">
+    const bridge = window.GrokBotBridge;
+    const statusEl = document.getElementById('renderer-status');
+    const canvas = document.getElementById('scene-canvas');
+    const stage = canvas.parentElement;
+
+    try {
+      const THREE = await import('three');
+      const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+      const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+
+      // Renderer setup (bright editorial studio aesthetic)
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      } catch (webglErr) {
+        bridge.showFallback('CSS Fallback (WebGL unavailable)');
+        throw webglErr;
       }
 
-      // Initialize once deferred CDN scripts have executed
-      window.addEventListener('DOMContentLoaded', () => {
-        threeController = initThreeScene();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog('#F2F0EA', 18, 38);
+
+      const camera = new THREE.PerspectiveCamera(31, stage.clientWidth / stage.clientHeight, 0.1, 80);
+      const DEFAULT_CAM_POS = new THREE.Vector3(6.6, 5.1, 7.6);
+      const DEFAULT_TARGET = new THREE.Vector3(0.22, 0.88, -0.08);
+      camera.position.copy(DEFAULT_CAM_POS);
+
+      const controls = new OrbitControls(camera, canvas);
+      controls.target.copy(DEFAULT_TARGET);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enableZoom = false; // Keep page scrolling smooth and untrapped
+      controls.enablePan = false;
+      controls.minPolarAngle = 0.36;
+      controls.maxPolarAngle = 1.38;
+      controls.minAzimuthAngle = -Math.PI * 0.65;
+      controls.maxAzimuthAngle = Math.PI * 0.85;
+      controls.update();
+
+      // Clean Bright Studio Lighting
+      const hemiLight = new THREE.HemisphereLight('#FFFFFF', '#E6E1D5', 1.15);
+      hemiLight.position.set(0, 12, 0);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight('#FFFDF8', 1.45);
+      keyLight.position.set(7.5, 13.5, 7.0);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 2;
+      keyLight.shadow.camera.far = 30;
+      const sBound = 6.2;
+      keyLight.shadow.camera.left = -sBound;
+      keyLight.shadow.camera.right = sBound;
+      keyLight.shadow.camera.top = sBound;
+      keyLight.shadow.camera.bottom = -sBound;
+      keyLight.shadow.bias = -0.0005;
+      keyLight.shadow.radius = 3;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight('#E3EEF0', 0.55);
+      fillLight.position.set(-8, 6, -4);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight('#FFF3E0', 0.45);
+      rimLight.position.set(-2, 5, -9);
+      scene.add(rimLight);
+
+      // Soft Floor Shadow Receiver
+      const floorPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(36, 36),
+        new THREE.ShadowMaterial({ color: '#2B2A26', opacity: 0.11 })
+      );
+      floorPlane.rotation.x = -Math.PI / 2;
+      floorPlane.position.y = -0.37;
+      floorPlane.receiveShadow = true;
+      scene.add(floorPlane);
+
+      // Shared Procedural Textures
+      function createWoodTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#E1CCA9';
+        ctx.fillRect(0, 0, 512, 512);
+        const plankH = 64;
+        for (let y = 0; y < 512; y += plankH) {
+          const shade = (y / plankH) % 2 === 0 ? '#DEC69E' : '#E5D1B0';
+          ctx.fillStyle = shade;
+          ctx.fillRect(0, y, 512, plankH - 2);
+          ctx.fillStyle = '#C9AE84';
+          ctx.fillRect(0, y + plankH - 2, 512, 2);
+          ctx.strokeStyle = 'rgba(155, 118, 72, 0.14)';
+          ctx.lineWidth = 1.5;
+          for (let g = 0; g < 6; g++) {
+            ctx.beginPath();
+            const gy = y + 8 + g * 9;
+            ctx.moveTo(0, gy);
+            ctx.bezierCurveTo(170, gy + ((g % 2) ? 3 : -3), 340, gy - ((g % 2) ? 2 : -2), 512, gy);
+            ctx.stroke();
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function createMonitorTexture(mode) {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 320;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#F7F8F7';
+        ctx.fillRect(0, 0, 512, 320);
+
+        // Top window chrome
+        ctx.fillStyle = '#E5E7E4';
+        ctx.fillRect(0, 0, 512, 38);
+        ['#D6685E', '#E3A442', '#3F9A74'].forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(24 + i * 20, 19, 6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.fillStyle = '#52524E';
+        ctx.font = '600 18px ui-monospace, monospace';
+        ctx.fillText(mode === 'team' ? 'TEAM WORKSPACE (SHARED)' : 'PERSONAL BOT DESK', 95, 25);
+
+        if (mode === 'team') {
+          const colors = ['#E6F1EC', '#FAF1E4', '#F9EAEA'];
+          for (let i = 0; i < 3; i++) {
+            ctx.fillStyle = colors[i];
+            ctx.fillRect(24 + i * 158, 60, 146, 224);
+            ctx.strokeStyle = '#C8C8C0';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(24 + i * 158, 60, 146, 224);
+            ctx.fillStyle = '#33332F';
+            ctx.fillRect(38 + i * 158, 82, 92, 12);
+            ctx.fillStyle = '#8B8B84';
+            ctx.fillRect(38 + i * 158, 108, 114, 8);
+            ctx.fillRect(38 + i * 158, 126, 86, 8);
+            ctx.fillStyle = '#1F6F54';
+            ctx.fillRect(38 + i * 158, 240, 68, 20);
+          }
+        } else {
+          // Sidebar + active workspace
+          ctx.fillStyle = '#EEEEE9';
+          ctx.fillRect(20, 56, 120, 240);
+          ctx.fillStyle = '#1F6F54';
+          ctx.fillRect(34, 76, 92, 18);
+          ctx.fillStyle = '#B8B8B0';
+          ctx.fillRect(34, 110, 76, 10);
+          ctx.fillRect(34, 132, 84, 10);
+          ctx.fillRect(34, 154, 62, 10);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(158, 56, 332, 240);
+          ctx.strokeStyle = '#DCDCD6';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(158, 56, 332, 240);
+
+          ctx.fillStyle = '#141413';
+          ctx.fillRect(182, 84, 160, 16);
+          ctx.fillStyle = '#9D9D95';
+          ctx.fillRect(182, 118, 270, 10);
+          ctx.fillRect(182, 138, 240, 10);
+          ctx.fillRect(182, 158, 200, 10);
+
+          // Progress bar
+          ctx.fillStyle = '#EAEAE4';
+          ctx.fillRect(182, 206, 260, 18);
+          ctx.fillStyle = '#1F6F54';
+          ctx.fillRect(182, 206, 178, 18);
+
+          ctx.fillStyle = '#52524E';
+          ctx.font = '600 15px ui-sans-serif, sans-serif';
+          ctx.fillText('Active task · 3 screens share disk', 182, 258);
+        }
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function createStripedBoomTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 64;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FAF8F4';
+        ctx.fillRect(0, 0, 256, 64);
+        ctx.fillStyle = '#B83A3A';
+        for (let x = -32; x < 288; x += 48) {
+          ctx.beginPath();
+          ctx.moveTo(x, 64);
+          ctx.lineTo(x + 22, 64);
+          ctx.lineTo(x + 42, 0);
+          ctx.lineTo(x + 20, 0);
+          ctx.closePath();
+          ctx.fill();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function createBadgeTexture(text, sub) {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 256, 128);
+        ctx.strokeStyle = '#1F6F54';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(8, 8, 240, 112);
+        ctx.fillStyle = '#1F6F54';
+        ctx.font = '700 32px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(text, 128, 60);
+        ctx.fillStyle = '#52524E';
+        ctx.font = '600 20px ui-sans-serif, sans-serif';
+        ctx.fillText(sub, 128, 92);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function createBinderPageTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 320;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFDF9';
+        ctx.fillRect(0, 0, 256, 320);
+        ctx.fillStyle = '#1F6F54';
+        ctx.fillRect(28, 32, 110, 14);
+        ctx.fillStyle = '#C9C8BF';
+        for (let y = 72; y < 280; y += 26) {
+          ctx.fillRect(28, y, (y % 52 === 0) ? 185 : 155, 7);
+        }
+        ctx.strokeStyle = '#1F6F54';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(28, 260, 20, 20);
+        ctx.beginPath();
+        ctx.moveTo(32, 270);
+        ctx.lineTo(37, 276);
+        ctx.lineTo(46, 264);
+        ctx.stroke();
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      // Reusable Curated Editorial Materials
+      const matPlinth = new THREE.MeshStandardMaterial({ color: '#ECE9E1', roughness: 0.72, metalness: 0.02 });
+      const matPlinthRim = new THREE.MeshStandardMaterial({ color: '#C9B182', roughness: 0.36, metalness: 0.65 });
+      const matWall = new THREE.MeshStandardMaterial({ color: '#F5F3EE', roughness: 0.88, metalness: 0.0 });
+      const matTrim = new THREE.MeshStandardMaterial({ color: '#DCD8CD', roughness: 0.75 });
+      const matOak = new THREE.MeshStandardMaterial({ color: '#BC9367', roughness: 0.62 });
+      const matDarkWood = new THREE.MeshStandardMaterial({ color: '#8A6442', roughness: 0.6 });
+      const matBrass = new THREE.MeshStandardMaterial({ color: '#C99A3B', roughness: 0.28, metalness: 0.82 });
+      const matBrushedSteel = new THREE.MeshStandardMaterial({ color: '#C6CBD0', roughness: 0.32, metalness: 0.72 });
+      const matSlate = new THREE.MeshStandardMaterial({ color: '#4B4A45', roughness: 0.56, metalness: 0.14 });
+      const matSafe = new THREE.MeshStandardMaterial({ color: '#1F6F54', roughness: 0.42, metalness: 0.08 });
+      const matRisk = new THREE.MeshStandardMaterial({ color: '#B43E3E', roughness: 0.45, metalness: 0.05 });
+
+      // Helper to tag raycastable objects with their layer index
+      const pickables = [];
+      function tagLayer(obj, layerIndex, extraType) {
+        obj.traverse((child) => {
+          if (child.isMesh) {
+            child.userData.layerIndex = layerIndex;
+            if (extraType) child.userData.extraType = extraType;
+            pickables.push(child);
+          }
+        });
+      }
+
+      // Build Root Diorama
+      const diorama = new THREE.Group();
+      scene.add(diorama);
+
+      // ---- SOLID MUSEUM PLINTH ----
+      const plinth = new THREE.Mesh(new RoundedBoxGeometry(7.6, 0.36, 4.9, 4, 0.08), matPlinth);
+      plinth.position.set(0.25, -0.18, 0.05);
+      plinth.receiveShadow = true;
+      plinth.castShadow = true;
+      diorama.add(plinth);
+
+      // Subtle brass inlay strip around plinth
+      const plinthBand = new THREE.Mesh(new RoundedBoxGeometry(7.66, 0.04, 4.96, 2, 0.015), matPlinthRim);
+      plinthBand.position.set(0.25, -0.05, 0.05);
+      diorama.add(plinthBand);
+
+      // Warm Parquet Floor inside Apartment Unit
+      const floorWood = new THREE.Mesh(
+        new RoundedBoxGeometry(4.2, 0.05, 3.2, 2, 0.01),
+        new THREE.MeshStandardMaterial({ map: createWoodTexture(), roughness: 0.65 })
+      );
+      floorWood.position.set(-0.65, 0.025, -0.15);
+      floorWood.receiveShadow = true;
+      diorama.add(floorWood);
+      tagLayer(floorWood, 2);
+
+      // Soft Woven Rug under Desk
+      const rug = new THREE.Mesh(
+        new RoundedBoxGeometry(2.15, 0.025, 1.45, 2, 0.008),
+        new THREE.MeshStandardMaterial({ color: '#E8E3D9', roughness: 0.95 })
+      );
+      rug.position.set(-0.98, 0.055, -0.22);
+      rug.receiveShadow = true;
+      diorama.add(rug);
+
+      // ---- CUTAWAY APARTMENT WALLS (Room Interior) ----
+      const roomGroup = new THREE.Group();
+      diorama.add(roomGroup);
+
+      // Back wall
+      const backWall = new THREE.Mesh(new RoundedBoxGeometry(4.22, 1.92, 0.14, 2, 0.02), matWall);
+      backWall.position.set(-0.65, 0.99, -1.7);
+      backWall.castShadow = true;
+      backWall.receiveShadow = true;
+      roomGroup.add(backWall);
+
+      const backBaseboard = new THREE.Mesh(new THREE.BoxGeometry(4.22, 0.12, 0.17), matTrim);
+      backBaseboard.position.set(-0.65, 0.09, -1.69);
+      roomGroup.add(backBaseboard);
+
+      // Framed miniature wall print on back wall
+      const artFrame = new THREE.Mesh(new RoundedBoxGeometry(0.84, 0.62, 0.04, 2, 0.01), matDarkWood);
+      artFrame.position.set(-1.35, 1.42, -1.62);
+      roomGroup.add(artFrame);
+      const artCanvas = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.72, 0.5),
+        new THREE.MeshStandardMaterial({ color: '#E8EFEA', roughness: 0.9 })
+      );
+      artCanvas.position.set(-1.35, 1.42, -1.595);
+      roomGroup.add(artCanvas);
+      const artSun = new THREE.Mesh(
+        new THREE.CircleGeometry(0.11, 24),
+        new THREE.MeshBasicMaterial({ color: '#C99A3B' })
+      );
+      artSun.position.set(-1.22, 1.5, -1.59);
+      roomGroup.add(artSun);
+      const artHill = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.72, 0.18),
+        new THREE.MeshBasicMaterial({ color: '#6E9A87' })
+      );
+      artHill.position.set(-1.35, 1.26, -1.591);
+      roomGroup.add(artHill);
+
+      // Right exterior wall with REAL ExtrudeGeometry Window Opening!
+      const wallShape = new THREE.Shape();
+      wallShape.moveTo(-1.6, 0);
+      wallShape.lineTo(1.6, 0);
+      wallShape.lineTo(1.6, 1.92);
+      wallShape.lineTo(-1.6, 1.92);
+      wallShape.closePath();
+
+      const windowHole = new THREE.Path();
+      windowHole.moveTo(-0.46, 0.72);
+      windowHole.lineTo(0.46, 0.72);
+      windowHole.lineTo(0.46, 1.48);
+      windowHole.lineTo(-0.46, 1.48);
+      windowHole.closePath();
+      wallShape.holes.push(windowHole);
+
+      const rightWallGeo = new THREE.ExtrudeGeometry(wallShape, { depth: 0.12, bevelEnabled: false });
+      const rightWall = new THREE.Mesh(rightWallGeo, matWall);
+      rightWall.rotation.y = Math.PI / 2;
+      rightWall.position.set(1.36, 0.03, -0.15);
+      rightWall.castShadow = true;
+      rightWall.receiveShadow = true;
+      roomGroup.add(rightWall);
+
+      // ---- METAPHOR 1: INTERIOR DESK, CHAIR, MONITOR, PLANT, MUG ----
+      const deskGroup = new THREE.Group();
+      deskGroup.position.set(-1.05, 0.05, -0.82);
+      roomGroup.add(deskGroup);
+
+      // Desk top
+      const deskTop = new THREE.Mesh(new RoundedBoxGeometry(1.75, 0.08, 0.9, 3, 0.025), matOak);
+      deskTop.position.set(0, 0.74, 0);
+      deskTop.castShadow = true;
+      deskTop.receiveShadow = true;
+      deskGroup.add(deskTop);
+
+      // Tapered LatheGeometry desk legs
+      const legProfile = [
+        new THREE.Vector2(0.026, 0),
+        new THREE.Vector2(0.032, 0.1),
+        new THREE.Vector2(0.048, 0.7),
+        new THREE.Vector2(0.052, 0.72)
+      ];
+      const legGeo = new THREE.LatheGeometry(legProfile, 14);
+      [[-0.72, -0.32], [0.72, -0.32], [-0.72, 0.32], [0.72, 0.32]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(legGeo, matDarkWood);
+        leg.position.set(lx, 0, lz);
+        leg.castShadow = true;
+        deskGroup.add(leg);
       });
-    })();
+
+      // Miniature Monitor
+      const monStandBase = new THREE.Mesh(
+        new THREE.LatheGeometry([
+          new THREE.Vector2(0, 0),
+          new THREE.Vector2(0.16, 0),
+          new THREE.Vector2(0.14, 0.025),
+          new THREE.Vector2(0.035, 0.035),
+          new THREE.Vector2(0.03, 0.24)
+        ], 18),
+        matBrushedSteel
+      );
+      monStandBase.position.set(0.02, 0.78, -0.18);
+      monStandBase.castShadow = true;
+      deskGroup.add(monStandBase);
+
+      const monBody = new THREE.Mesh(new RoundedBoxGeometry(0.92, 0.56, 0.055, 3, 0.02), matSlate);
+      monBody.position.set(0.02, 1.15, -0.16);
+      monBody.castShadow = true;
+      deskGroup.add(monBody);
+
+      const personalScreenTex = createMonitorTexture('personal');
+      const teamScreenTex = createMonitorTexture('team');
+      const screenMat = new THREE.MeshBasicMaterial({ map: personalScreenTex });
+      const monScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.48), screenMat);
+      monScreen.position.set(0.02, 1.15, -0.13);
+      deskGroup.add(monScreen);
+
+      // Tiny Keyboard
+      const keyboard = new THREE.Mesh(
+        new RoundedBoxGeometry(0.48, 0.022, 0.16, 2, 0.008),
+        new THREE.MeshStandardMaterial({ color: '#EAEAE4', roughness: 0.5 })
+      );
+      keyboard.position.set(0.02, 0.79, 0.14);
+      deskGroup.add(keyboard);
+
+      // Tiny Ceramic Coffee Mug (LatheGeometry)
+      const mugProfile = [
+        new THREE.Vector2(0, 0),
+        new THREE.Vector2(0.048, 0),
+        new THREE.Vector2(0.054, 0.09),
+        new THREE.Vector2(0.045, 0.092),
+        new THREE.Vector2(0.042, 0.015),
+        new THREE.Vector2(0, 0.015)
+      ];
+      const mug = new THREE.Mesh(
+        new THREE.LatheGeometry(mugProfile, 16),
+        new THREE.MeshStandardMaterial({ color: '#F2EDE4', roughness: 0.35 })
+      );
+      mug.position.set(0.62, 0.78, 0.12);
+      mug.castShadow = true;
+      deskGroup.add(mug);
+
+      // Potted Plant in corner (LatheGeometry pot + sculpted leaves)
+      const plantGroup = new THREE.Group();
+      plantGroup.position.set(-2.22, 0.05, -1.18);
+      roomGroup.add(plantGroup);
+      const potProfile = [
+        new THREE.Vector2(0, 0),
+        new THREE.Vector2(0.16, 0),
+        new THREE.Vector2(0.22, 0.32),
+        new THREE.Vector2(0.24, 0.36),
+        new THREE.Vector2(0.21, 0.37)
+      ];
+      const pot = new THREE.Mesh(
+        new THREE.LatheGeometry(potProfile, 18),
+        new THREE.MeshStandardMaterial({ color: '#C67B59', roughness: 0.78 })
+      );
+      pot.castShadow = true;
+      plantGroup.add(pot);
+
+      const leafMat = new THREE.MeshStandardMaterial({ color: '#4E8264', roughness: 0.65 });
+      [[0, 0.56, 0, 0.17], [-0.12, 0.48, 0.08, 0.13], [0.13, 0.5, -0.06, 0.14], [0.02, 0.44, 0.14, 0.11]].forEach(([x, y, z, r]) => {
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 12), leafMat);
+        leaf.position.set(x, y, z);
+        leaf.scale.set(1, 1.25, 0.88);
+        leaf.castShadow = true;
+        plantGroup.add(leaf);
+      });
+
+      // Personal mode extra sub-screen indicator cards (showing 3 sub-screens sharing 1 desk)
+      const personalExtras = new THREE.Group();
+      const miniCardMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.35 });
+      [-0.62, 0.62].forEach((offsetX, i) => {
+        const tablet = new THREE.Mesh(new RoundedBoxGeometry(0.38, 0.25, 0.03, 2, 0.01), matSlate);
+        tablet.position.set(offsetX, 1.28, -0.22);
+        tablet.rotation.y = i === 0 ? 0.25 : -0.25;
+        tablet.castShadow = true;
+        personalExtras.add(tablet);
+        const face = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.19), miniCardMat);
+        face.position.set(offsetX + (i === 0 ? 0.006 : -0.006), 1.28, -0.198);
+        face.rotation.y = i === 0 ? 0.25 : -0.25;
+        personalExtras.add(face);
+      });
+      deskGroup.add(personalExtras);
+
+      // Team mode extension: wooden group-chat feed tiles coming in from the left
+      const teamExtras = new THREE.Group();
+      teamExtras.visible = false;
+      const chatColors = ['#D99A4E', '#C96656', '#4E8264'];
+      [-0.55, -0.1, 0.35].forEach((zOff, i) => {
+        const tile = new THREE.Mesh(
+          new RoundedBoxGeometry(0.46, 0.24, 0.18, 3, 0.04),
+          new THREE.MeshStandardMaterial({ color: chatColors[i], roughness: 0.5 })
+        );
+        tile.position.set(-2.35, 0.6 + i * 0.24, zOff);
+        tile.castShadow = true;
+        teamExtras.add(tile);
+      });
+      roomGroup.add(teamExtras);
+
+      tagLayer(deskGroup, 2);
+
+      // ---- METAPHOR 4A: WOODEN CHAIR + ARCHITECT DESK LAMP + HUMAN TAKEOVER ----
+      const chairGroup = new THREE.Group();
+      chairGroup.position.set(-1.02, 0.05, 0.06); // z=0.06 resting; slides to -0.14 on Human Takeover
+      roomGroup.add(chairGroup);
+
+      const seat = new THREE.Mesh(new RoundedBoxGeometry(0.54, 0.07, 0.48, 3, 0.025), matDarkWood);
+      seat.position.set(0, 0.44, 0);
+      seat.castShadow = true;
+      chairGroup.add(seat);
+
+      const cushion = new THREE.Mesh(
+        new RoundedBoxGeometry(0.46, 0.04, 0.4, 3, 0.018),
+        new THREE.MeshStandardMaterial({ color: '#E8E3D9', roughness: 0.9 })
+      );
+      cushion.position.set(0, 0.49, 0);
+      chairGroup.add(cushion);
+
+      // Curved backrest via ExtrudeGeometry
+      const backShape = new THREE.Shape();
+      backShape.moveTo(-0.26, 0);
+      backShape.lineTo(0.26, 0);
+      backShape.quadraticCurveTo(0.28, 0.26, 0.2, 0.32);
+      backShape.quadraticCurveTo(0, 0.38, -0.2, 0.32);
+      backShape.quadraticCurveTo(-0.28, 0.26, -0.26, 0);
+      const backrest = new THREE.Mesh(
+        new THREE.ExtrudeGeometry(backShape, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 2 }),
+        matDarkWood
+      );
+      backrest.position.set(0, 0.56, 0.2);
+      backrest.castShadow = true;
+      chairGroup.add(backrest);
+
+      [[-0.2, -0.17], [0.2, -0.17], [-0.2, 0.17], [0.2, 0.17]].forEach(([cx, cz]) => {
+        const cLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.016, 0.44, 10), matDarkWood);
+        cLeg.position.set(cx, 0.22, cz);
+        cLeg.castShadow = true;
+        chairGroup.add(cLeg);
+      });
+
+      // Human Takeover glowing indicator badge (floats subtly above chair when active)
+      const takeoverIndicator = new THREE.Group();
+      takeoverIndicator.position.set(0, 1.38, -0.05);
+      takeoverIndicator.visible = false;
+      const takeoverBadgeMat = new THREE.MeshStandardMaterial({ color: '#E0911F', emissive: '#C97A10', emissiveIntensity: 0.35, roughness: 0.3 });
+      const takeoverRing = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.035, 12, 24), takeoverBadgeMat);
+      takeoverIndicator.add(takeoverRing);
+      const takeoverDot = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), takeoverBadgeMat);
+      takeoverIndicator.add(takeoverDot);
+      chairGroup.add(takeoverIndicator);
+      tagLayer(chairGroup, 0);
+
+      // Architect Desk Lamp (LatheGeometry base + brass stem + bell shade + real PointLight)
+      const lampGroup = new THREE.Group();
+      lampGroup.position.set(-0.62, 0.78, -0.14);
+      deskGroup.add(lampGroup);
+
+      const lampBase = new THREE.Mesh(
+        new THREE.LatheGeometry([
+          new THREE.Vector2(0, 0),
+          new THREE.Vector2(0.13, 0),
+          new THREE.Vector2(0.12, 0.03),
+          new THREE.Vector2(0.03, 0.045)
+        ], 20),
+        matBrass
+      );
+      lampBase.castShadow = true;
+      lampGroup.add(lampBase);
+
+      const lowerArm = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.38, 10), matBrass);
+      lowerArm.position.set(-0.06, 0.21, 0);
+      lowerArm.rotation.z = 0.28;
+      lampGroup.add(lowerArm);
+
+      const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.32, 10), matBrass);
+      upperArm.position.set(0.02, 0.48, 0);
+      upperArm.rotation.z = -0.58;
+      lampGroup.add(upperArm);
+
+      const shadeMat = new THREE.MeshStandardMaterial({ color: '#394642', roughness: 0.38, metalness: 0.25 });
+      const shade = new THREE.Mesh(
+        new THREE.LatheGeometry([
+          new THREE.Vector2(0.035, 0.14),
+          new THREE.Vector2(0.05, 0.11),
+          new THREE.Vector2(0.135, 0),
+          new THREE.Vector2(0.125, -0.005)
+        ], 20),
+        shadeMat
+      );
+      shade.position.set(0.16, 0.5, 0.02);
+      shade.rotation.z = -0.35;
+      shade.castShadow = true;
+      lampGroup.add(shade);
+
+      const bulbMat = new THREE.MeshBasicMaterial({ color: '#FFFDF5' });
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 14), bulbMat);
+      bulb.position.set(0.17, 0.5, 0.02);
+      lampGroup.add(bulb);
+
+      const lampLight = new THREE.PointLight('#FFF9EB', 0.5, 3.2, 1.8);
+      lampLight.position.set(0.22, 0.42, 0.04);
+      lampGroup.add(lampLight);
+      tagLayer(lampGroup, 0);
+
+      // ---- METAPHOR 4B: STRIPED PARKING-GARAGE BOOM BARRIER & BRASS TOGGLE ----
+      const gateGroup = new THREE.Group();
+      gateGroup.position.set(-0.22, 0.04, 0.88);
+      diorama.add(gateGroup);
+
+      const gateHousing = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.58, 0.28, 3, 0.04), matSlate);
+      gateHousing.position.set(0, 0.29, 0);
+      gateHousing.castShadow = true;
+      gateGroup.add(gateHousing);
+
+      const gateCap = new THREE.Mesh(new RoundedBoxGeometry(0.35, 0.06, 0.31, 2, 0.02), matBrass);
+      gateCap.position.set(0, 0.59, 0);
+      gateGroup.add(gateCap);
+
+      const gateHub = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.14, 18), matBrass);
+      gateHub.rotation.x = Math.PI / 2;
+      gateHub.position.set(0, 0.44, 0.14);
+      gateGroup.add(gateHub);
+
+      // Pivoting boom arm
+      const boomPivot = new THREE.Group();
+      boomPivot.position.set(0, 0.44, 0.18);
+      const boomMat = new THREE.MeshStandardMaterial({ map: createStripedBoomTexture(), roughness: 0.38 });
+      const boomArm = new THREE.Mesh(new RoundedBoxGeometry(1.55, 0.075, 0.045, 2, 0.015), boomMat);
+      boomArm.position.set(0.72, 0, 0);
+      boomArm.castShadow = true;
+      boomPivot.add(boomArm);
+      boomPivot.rotation.z = 1.18; // Resting UP (clear)
+      gateGroup.add(boomPivot);
+
+      // Tiny Physical Toggle Switch on plinth front next to gate
+      const toggleBase = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.08, 0.18, 2, 0.02), matBrushedSteel);
+      toggleBase.position.set(-0.42, 0.04, 0.06);
+      gateGroup.add(toggleBase);
+      const toggleLeverPivot = new THREE.Group();
+      toggleLeverPivot.position.set(-0.42, 0.08, 0.06);
+      const lever = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, 0.18, 12), matBrass);
+      lever.position.set(0, 0.08, 0);
+      toggleLeverPivot.add(lever);
+      const leverTip = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), matSafe);
+      leverTip.position.set(0, 0.17, 0);
+      toggleLeverPivot.add(leverTip);
+      toggleLeverPivot.rotation.z = 0.35;
+      gateGroup.add(toggleLeverPivot);
+      tagLayer(gateGroup, 0);
+
+      // ---- METAPHOR 5: SEALED FILING CABINET (BLACK-BOX MEMORY) vs. OPEN BINDER (SKILLS) ----
+      const cabinetGroup = new THREE.Group();
+      cabinetGroup.position.set(0.74, 0.05, -1.16);
+      diorama.add(cabinetGroup);
+
+      const cabBody = new THREE.Mesh(new RoundedBoxGeometry(0.86, 1.38, 0.66, 3, 0.04), matSlate);
+      cabBody.position.set(0, 0.69, 0);
+      cabBody.castShadow = true;
+      cabBody.receiveShadow = true;
+      cabinetGroup.add(cabBody);
+
+      // 3 Sealed Drawer fronts + Brass pulls + Keyhole lock
+      [0.26, 0.68, 1.1].forEach((dy) => {
+        const drawer = new THREE.Mesh(
+          new RoundedBoxGeometry(0.74, 0.34, 0.04, 2, 0.015),
+          new THREE.MeshStandardMaterial({ color: '#585650', roughness: 0.52 })
+        );
+        drawer.position.set(0, dy, 0.325);
+        cabinetGroup.add(drawer);
+        const pull = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.035, 0.04, 2, 0.01), matBrass);
+        pull.position.set(0, dy + 0.04, 0.355);
+        cabinetGroup.add(pull);
+      });
+      const cabLock = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.03, 14), matBrass);
+      cabLock.rotation.x = Math.PI / 2;
+      cabLock.position.set(0.3, 1.24, 0.35);
+      cabinetGroup.add(cabLock);
+
+      // Subtle warm-amber glow rim around cabinet (pulses when queried)
+      const cabGlowMat = new THREE.MeshBasicMaterial({
+        color: '#D98B2B', transparent: true, opacity: 0.0, side: THREE.DoubleSide
+      });
+      const cabGlowRing = new THREE.Mesh(new RoundedBoxGeometry(0.94, 1.44, 0.72, 2, 0.04), cabGlowMat);
+      cabGlowRing.position.set(0, 0.71, 0);
+      cabinetGroup.add(cabGlowRing);
+      tagLayer(cabinetGroup, 1, 'cabinet');
+
+      // Open Readable Binder / Notebook (Skills) on the desk's right edge
+      const binderGroup = new THREE.Group();
+      binderGroup.position.set(0.46, 0.805, -0.02);
+      binderGroup.rotation.y = -0.28;
+      const binderCover = new THREE.Mesh(
+        new RoundedBoxGeometry(0.48, 0.022, 0.34, 2, 0.006),
+        matSafe
+      );
+      binderGroup.add(binderCover);
+      const pageTex = createBinderPageTexture();
+      const pageMat = new THREE.MeshStandardMaterial({ map: pageTex, roughness: 0.85 });
+      [-0.115, 0.115].forEach((px) => {
+        const page = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.016, 0.29), pageMat);
+        page.position.set(px, 0.018, 0);
+        binderGroup.add(page);
+      });
+      [-0.09, -0.03, 0.03, 0.09].forEach((rz) => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.004, 8, 16, Math.PI * 1.4), matBrushedSteel);
+        ring.position.set(0, 0.022, rz);
+        ring.rotation.y = Math.PI / 2;
+        binderGroup.add(ring);
+      });
+      deskGroup.add(binderGroup);
+
+      // ---- METAPHOR 1B: LIFT-OFF FROSTED GLASS TERRARIUM / DISPLAY DOME ----
+      const glassDomeGroup = new THREE.Group();
+      glassDomeGroup.position.set(-0.65, 0.04, -0.15);
+      diorama.add(glassDomeGroup);
+
+      const glassW = 4.38, glassH = 2.15, glassD = 3.38;
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: '#F3FAF7',
+        transparent: true,
+        opacity: 0.14,
+        roughness: 0.08,
+        metalness: 0.02,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.1,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      });
+
+      // Top pane
+      const topGlass = new THREE.Mesh(new THREE.BoxGeometry(glassW, 0.04, glassD), glassMat);
+      topGlass.position.set(0, glassH, 0);
+      glassDomeGroup.add(topGlass);
+
+      // Front & Back & Left glass panes
+      const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(glassW, glassH, 0.03), glassMat);
+      frontGlass.position.set(0, glassH / 2, glassD / 2);
+      glassDomeGroup.add(frontGlass);
+
+      const leftGlass = new THREE.Mesh(new THREE.BoxGeometry(0.03, glassH, glassD), glassMat);
+      leftGlass.position.set(-glassW / 2, glassH / 2, 0);
+      glassDomeGroup.add(leftGlass);
+
+      // Sleek rounded brass/slate architectural corner posts (not harsh wireframes!)
+      const postMat = new THREE.MeshStandardMaterial({ color: '#7D827E', roughness: 0.35, metalness: 0.55 });
+      [
+        [-glassW / 2, -glassD / 2],
+        [glassW / 2, -glassD / 2],
+        [-glassW / 2, glassD / 2],
+        [glassW / 2, glassD / 2]
+      ].forEach(([px, pz]) => {
+        const post = new THREE.Mesh(new RoundedBoxGeometry(0.075, glassH + 0.04, 0.075, 2, 0.02), postMat);
+        post.position.set(px, glassH / 2, pz);
+        glassDomeGroup.add(post);
+      });
+
+      // Top bezel frame
+      [[0, glassD / 2, glassW + 0.08, 0.075], [0, -glassD / 2, glassW + 0.08, 0.075]].forEach(([bx, bz, bw, bd]) => {
+        const beam = new THREE.Mesh(new RoundedBoxGeometry(bw, 0.075, bd, 2, 0.02), postMat);
+        beam.position.set(bx, glassH, bz);
+        glassDomeGroup.add(beam);
+      });
+      [[glassW / 2, 0, 0.075, glassD + 0.08], [-glassW / 2, 0, 0.075, glassD + 0.08]].forEach(([bx, bz, bw, bd]) => {
+        const beam = new THREE.Mesh(new RoundedBoxGeometry(bw, 0.075, bd, 2, 0.02), postMat);
+        beam.position.set(bx, glassH, bz);
+        glassDomeGroup.add(beam);
+      });
+
+      // Museum bell-jar brass knob handle on top of glass dome
+      const domeKnob = new THREE.Mesh(
+        new THREE.LatheGeometry([
+          new THREE.Vector2(0, 0),
+          new THREE.Vector2(0.14, 0),
+          new THREE.Vector2(0.06, 0.08),
+          new THREE.Vector2(0.11, 0.16),
+          new THREE.Vector2(0.08, 0.21),
+          new THREE.Vector2(0, 0.22)
+        ], 20),
+        matBrass
+      );
+      domeKnob.position.set(0, glassH + 0.02, 0);
+      domeKnob.castShadow = true;
+      glassDomeGroup.add(domeKnob);
+      tagLayer(glassDomeGroup, 2);
+
+      // ---- METAPHOR 2: OUTSIDE BANK DEPOSIT BOX + BRASS KEYCHAIN (MCP OAUTH) ----
+      const keychainGroup = new THREE.Group();
+      keychainGroup.position.set(2.58, 0.0, 0.72);
+      diorama.add(keychainGroup);
+
+      // Brushed-steel Bank Deposit Lockbox sitting outside the glass case
+      const lockbox = new THREE.Mesh(new RoundedBoxGeometry(1.02, 0.68, 0.82, 3, 0.05), matBrushedSteel);
+      lockbox.position.set(0, 0.34, -0.35);
+      lockbox.castShadow = true;
+      lockbox.receiveShadow = true;
+      keychainGroup.add(lockbox);
+
+      const dial = new THREE.Mesh(
+        new THREE.LatheGeometry([
+          new THREE.Vector2(0, 0),
+          new THREE.Vector2(0.14, 0),
+          new THREE.Vector2(0.14, 0.05),
+          new THREE.Vector2(0.11, 0.065),
+          new THREE.Vector2(0.02, 0.07)
+        ], 20),
+        matBrass
+      );
+      dial.rotation.x = Math.PI / 2;
+      dial.position.set(0, 0.38, 0.07);
+      keychainGroup.add(dial);
+
+      // Tiny green status LED on lockbox
+      const vaultLed = new THREE.Mesh(
+        new THREE.SphereGeometry(0.042, 12, 12),
+        new THREE.MeshBasicMaterial({ color: '#1F6F54' })
+      );
+      vaultLed.position.set(0.32, 0.54, 0.07);
+      keychainGroup.add(vaultLed);
+
+      // Tall post & curved brass J-hook holding the key outside
+      const keyPost = new THREE.Mesh(new RoundedBoxGeometry(0.12, 1.56, 0.12, 2, 0.025), matSlate);
+      keyPost.position.set(-0.22, 0.78, 0.38);
+      keyPost.castShadow = true;
+      keychainGroup.add(keyPost);
+
+      const hookArm = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.08, 0.08, 2, 0.02), matBrass);
+      hookArm.position.set(-0.02, 1.48, 0.38);
+      keychainGroup.add(hookArm);
+
+      // Sculpted swinging Brass Key & MCP Badge Tag
+      const keySwingPivot = new THREE.Group();
+      keySwingPivot.position.set(0.14, 1.44, 0.38);
+      keychainGroup.add(keySwingPivot);
+
+      const keyRing = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.02, 10, 20), matBrass);
+      keyRing.position.set(0, -0.06, 0);
+      keySwingPivot.add(keyRing);
+
+      // Classic key silhouette using ExtrudeGeometry with hole
+      const keyShape = new THREE.Shape();
+      keyShape.absarc(0, 0, 0.14, 0, Math.PI * 2, false);
+      const bowHole = new THREE.Path();
+      bowHole.absarc(0, 0, 0.06, 0, Math.PI * 2, true);
+      keyShape.holes.push(bowHole);
+      const keyBow = new THREE.Mesh(
+        new THREE.ExtrudeGeometry(keyShape, { depth: 0.036, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2 }),
+        matBrass
+      );
+      keyBow.position.set(0, -0.22, -0.018);
+      keyBow.castShadow = true;
+      keySwingPivot.add(keyBow);
+
+      const keyShaft = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.44, 0.032), matBrass);
+      keyShaft.position.set(0, -0.54, 0);
+      keySwingPivot.add(keyShaft);
+
+      [[-0.045, -0.64], [-0.055, -0.73]].forEach(([tx, ty]) => {
+        const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.048, 0.032), matBrass);
+        tooth.position.set(tx, ty, 0);
+        keySwingPivot.add(tooth);
+      });
+
+      // Tiny crisp "MCP" tag beside key
+      const badgeTag = new THREE.Mesh(
+        new RoundedBoxGeometry(0.42, 0.22, 0.028, 2, 0.01),
+        new THREE.MeshStandardMaterial({ map: createBadgeTexture('MCP', 'OUTSIDE'), roughness: 0.4 })
+      );
+      badgeTag.position.set(0.18, -0.24, 0.06);
+      badgeTag.rotation.z = -0.18;
+      badgeTag.castShadow = true;
+      keySwingPivot.add(badgeTag);
+
+      // Enterprise Padlock Collar (snaps onto the key hook in Enterprise mode)
+      const padlockGroup = new THREE.Group();
+      padlockGroup.position.set(0.14, 1.38, 0.42);
+      padlockGroup.visible = false;
+      const lockShackle = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.022, 10, 18, Math.PI), matSafe);
+      lockShackle.position.set(0, 0.06, 0);
+      padlockGroup.add(lockShackle);
+      const lockBody = new THREE.Mesh(new RoundedBoxGeometry(0.22, 0.18, 0.1, 2, 0.02), matSafe);
+      padlockGroup.add(lockBody);
+      keychainGroup.add(padlockGroup);
+      tagLayer(keychainGroup, 1);
+
+      // External Cloud MCP pulse arc (never touches inside of glass case!)
+      const mcpCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(2.58, 0.68, 0.35),
+        new THREE.Vector3(3.05, 1.25, -0.15),
+        new THREE.Vector3(3.35, 1.05, -0.85),
+        new THREE.Vector3(2.95, 0.38, -1.45)
+      ]);
+      const mcpTube = new THREE.Mesh(
+        new THREE.TubeGeometry(mcpCurve, 36, 0.022, 8, false),
+        new THREE.MeshBasicMaterial({ color: '#1F6F54', transparent: true, opacity: 0.36 })
+      );
+      diorama.add(mcpTube);
+
+      const mcpEndpoint = new THREE.Mesh(
+        new RoundedBoxGeometry(0.68, 0.34, 0.54, 3, 0.05),
+        matSafe
+      );
+      mcpEndpoint.position.set(2.95, 0.17, -1.45);
+      mcpEndpoint.castShadow = true;
+      diorama.add(mcpEndpoint);
+
+      const mcpPulseSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(0.085, 16, 16),
+        new THREE.MeshBasicMaterial({ color: '#2CA57B' })
+      );
+      diorama.add(mcpPulseSphere);
+
+      // ---- METAPHOR 3: HINGED MAIL WINDOW, FLAG, SHUTTER & PAPER AIRPLANES ----
+      const windowGroup = new THREE.Group();
+      windowGroup.position.set(1.42, 1.13, -0.15);
+      diorama.add(windowGroup);
+
+      // Timber window sill
+      const sill = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.08, 1.08, 2, 0.02), matOak);
+      sill.position.set(0.02, -0.38, 0);
+      sill.castShadow = true;
+      windowGroup.add(sill);
+
+      // Hinged casement flap (swings open in Default, closes in Enterprise)
+      const windowFlapPivot = new THREE.Group();
+      windowFlapPivot.position.set(0.06, 0.38, 0);
+      const flapFrame = new THREE.Mesh(
+        new RoundedBoxGeometry(0.05, 0.72, 0.9, 2, 0.015),
+        new THREE.MeshStandardMaterial({ color: '#D7E5E0', transparent: true, opacity: 0.72, roughness: 0.25 })
+      );
+      flapFrame.position.set(0, -0.36, 0);
+      flapFrame.castShadow = true;
+      windowFlapPivot.add(flapFrame);
+      windowFlapPivot.rotation.z = 0.88; // OPEN by default!
+      windowGroup.add(windowFlapPivot);
+
+      // Enterprise Slatted Shutter Screen (slides smoothly down over the window)
+      const shutterGroup = new THREE.Group();
+      shutterGroup.position.set(0.11, 0.02, 0);
+      shutterGroup.scale.set(1, 0.01, 1);
+      shutterGroup.visible = false;
+      for (let s = 0; s < 7; s++) {
+        const slat = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.082, 0.88, 2, 0.01), matSafe);
+        slat.position.set(0, 0.3 - s * 0.1, 0);
+        slat.castShadow = true;
+        shutterGroup.add(slat);
+      }
+      windowGroup.add(shutterGroup);
+
+      // Classic Mailbox Flag on outside sill (UP red = open, DOWN green = gated)
+      const flagPivot = new THREE.Group();
+      flagPivot.position.set(0.14, -0.34, 0.56);
+      const flagMat = new THREE.MeshStandardMaterial({ color: '#C6403A', roughness: 0.38 });
+      const flagStick = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.42, 0.032), flagMat);
+      flagStick.position.set(0, 0.21, 0);
+      flagPivot.add(flagStick);
+      const flagBlade = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.14, 0.18), flagMat);
+      flagBlade.position.set(0, 0.36, 0.09);
+      flagPivot.add(flagBlade);
+      flagPivot.rotation.x = 0.0; // UP = open egress
+      windowGroup.add(flagPivot);
+      tagLayer(windowGroup, 3);
+
+      // Procedural Origami Paper Airplane Builder
+      function createPaperAirplane(colorHex) {
+        const geo = new THREE.BufferGeometry();
+        const vertices = new Float32Array([
+          // Left wing
+          0.18, 0, 0,   -0.14, 0.035, -0.11,   -0.12, -0.005, -0.015,
+          // Right wing
+          0.18, 0, 0,   -0.12, -0.005, 0.015,  -0.14, 0.035, 0.11,
+          // Center keel fold
+          0.18, 0, 0,   -0.12, -0.005, -0.015, -0.1, -0.055, 0,
+          0.18, 0, 0,   -0.1, -0.055, 0,       -0.12, -0.005, 0.015
+        ]);
+        geo.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+        geo.computeVertexNormals();
+        const mesh = new THREE.Mesh(
+          geo,
+          new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.72, side: THREE.DoubleSide })
+        );
+        mesh.castShadow = true;
+        return mesh;
+      }
+
+      const egressCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.35, 1.05, -0.15),
+        new THREE.Vector3(0.65, 1.12, -0.12),
+        new THREE.Vector3(1.52, 1.1, -0.12),
+        new THREE.Vector3(2.45, 1.38, -0.24),
+        new THREE.Vector3(3.38, 1.62, -0.32),
+        new THREE.Vector3(3.85, 1.35, -0.1)
+      ]);
+
+      const planes = [
+        { mesh: createPaperAirplane('#FFFFFF'), t: 0.0, speed: 0.16, baseColor: '#FFFFFF' },
+        { mesh: createPaperAirplane('#FAF1E4'), t: 0.33, speed: 0.16, baseColor: '#D99A4E' },
+        { mesh: createPaperAirplane('#FCE8E8'), t: 0.66, speed: 0.16, baseColor: '#C95A5A' }
+      ];
+      planes.forEach((p) => {
+        p.mesh.scale.setScalar(1.22);
+        diorama.add(p.mesh);
+      });
+
+      // ---- EXPLODED VIEW & STATE TRANSITIONS ----
+      function applyExplode(val, immediate) {
+        const clamped = Math.max(0, Math.min(1, val));
+        const domeY = 0.04 + clamped * 2.15;
+        const cabX = 0.74 + clamped * 1.12;
+        const cabZ = -1.16 - clamped * 0.42;
+        const keyX = 2.58 + clamped * 0.42;
+
+        if (!immediate && window.gsap && !bridge.prefersReducedMotion) {
+          gsap.to(glassDomeGroup.position, { y: domeY, duration: 0.65, ease: 'power2.out', overwrite: 'auto' });
+          gsap.to(cabinetGroup.position, { x: cabX, z: cabZ, duration: 0.65, ease: 'power2.out', overwrite: 'auto' });
+          gsap.to(keychainGroup.position, { x: keyX, duration: 0.65, ease: 'power2.out', overwrite: 'auto' });
+        } else {
+          glassDomeGroup.position.y = domeY;
+          cabinetGroup.position.set(cabX, 0.05, cabZ);
+          keychainGroup.position.x = keyX;
+        }
+      }
+
+      let cabPulseTimer = 0;
+
+      function setMode(mode) {
+        const isEnt = mode === 'enterprise';
+        const isTeam = mode === 'team';
+
+        personalExtras.visible = !isTeam;
+        teamExtras.visible = isTeam;
+        screenMat.map = isTeam ? teamScreenTex : personalScreenTex;
+        screenMat.needsUpdate = true;
+        padlockGroup.visible = isEnt;
+
+        if (isEnt) {
+          shutterGroup.visible = true;
+          flagMat.color.set('#1F6F54');
+          if (window.gsap && !bridge.prefersReducedMotion) {
+            gsap.to(windowFlapPivot.rotation, { z: 0.0, duration: 0.55, ease: 'power2.out' });
+            gsap.to(shutterGroup.scale, { y: 1.0, duration: 0.6, ease: 'power2.out' });
+            gsap.to(flagPivot.rotation, { x: -1.45, duration: 0.5, ease: 'power2.out' });
+          } else {
+            windowFlapPivot.rotation.z = 0.0;
+            shutterGroup.scale.y = 1.0;
+            flagPivot.rotation.x = -1.45;
+          }
+          planes[0].mesh.material.color.set('#1F6F54');
+          planes[1].mesh.material.color.set('#E2F0EA');
+          planes[2].mesh.material.color.set('#D9A452');
+        } else {
+          flagMat.color.set('#C6403A');
+          if (window.gsap && !bridge.prefersReducedMotion) {
+            gsap.to(windowFlapPivot.rotation, { z: 0.88, duration: 0.55, ease: 'power2.out' });
+            gsap.to(shutterGroup.scale, {
+              y: 0.01, duration: 0.45, ease: 'power2.in',
+              onComplete: () => { if (bridge.state.mode !== 'enterprise') shutterGroup.visible = false; }
+            });
+            gsap.to(flagPivot.rotation, { x: 0.0, duration: 0.5, ease: 'power2.out' });
+          } else {
+            windowFlapPivot.rotation.z = 0.88;
+            shutterGroup.visible = false;
+            flagPivot.rotation.x = 0.0;
+          }
+          planes[0].mesh.material.color.set('#FFFFFF');
+          planes[1].mesh.material.color.set('#FAF1E4');
+          planes[2].mesh.material.color.set('#FCE8E8');
+        }
+      }
+
+      function setGateBlocked(blocked) {
+        const targetRot = blocked ? 0.02 : 1.18;
+        const leverRot = blocked ? -0.45 : 0.35;
+        leverTip.material.color.set(blocked ? '#A82B2B' : '#1F6F54');
+        if (window.gsap && !bridge.prefersReducedMotion) {
+          gsap.to(boomPivot.rotation, { z: targetRot, duration: 0.55, ease: 'power2.out' });
+          gsap.to(toggleLeverPivot.rotation, { z: leverRot, duration: 0.35, ease: 'power2.out' });
+        } else {
+          boomPivot.rotation.z = targetRot;
+          toggleLeverPivot.rotation.z = leverRot;
+        }
+      }
+
+      function setHumanTakeover(active) {
+        takeoverIndicator.visible = active;
+        const chairZ = active ? -0.18 : 0.06;
+        if (active) {
+          lampLight.color.set('#FFB652');
+          lampLight.intensity = 2.6;
+          bulbMat.color.set('#FFE4B0');
+          shadeMat.color.set('#8A5A1A');
+        } else {
+          lampLight.color.set('#FFF9EB');
+          lampLight.intensity = 0.5;
+          bulbMat.color.set('#FFFDF5');
+          shadeMat.color.set('#394642');
+        }
+        if (window.gsap && !bridge.prefersReducedMotion) {
+          gsap.to(chairGroup.position, { z: chairZ, duration: 0.65, ease: 'power2.out' });
+        } else {
+          chairGroup.position.z = chairZ;
+        }
+      }
+
+      function focusLayer(idx) {
+        if (idx === 1) cabPulseTimer = 1.6;
+        const presets = [
+          { pos: new THREE.Vector3(2.2, 3.6, 7.2), target: new THREE.Vector3(-0.7, 0.72, 0.15) },   // L1 Lamp & Gate
+          { pos: new THREE.Vector3(6.8, 4.4, 5.2), target: new THREE.Vector3(1.65, 0.88, -0.22) },  // L2 Key & Cabinet
+          { pos: new THREE.Vector3(4.8, 5.1, 7.8), target: new THREE.Vector3(-0.55, 0.95, -0.18) }, // L3 Glass Unit
+          { pos: new THREE.Vector3(6.9, 3.7, 5.4), target: new THREE.Vector3(1.55, 1.15, -0.15) }   // L4 Window & Packets
+        ];
+        const p = presets[idx] || { pos: DEFAULT_CAM_POS, target: DEFAULT_TARGET };
+        if (window.gsap && !bridge.prefersReducedMotion) {
+          gsap.to(camera.position, { x: p.pos.x, y: p.pos.y, z: p.pos.z, duration: 0.85, ease: 'power2.out', overwrite: 'auto' });
+          gsap.to(controls.target, { x: p.target.x, y: p.target.y, z: p.target.z, duration: 0.85, ease: 'power2.out', overwrite: 'auto' });
+        } else {
+          camera.position.copy(p.pos);
+          controls.target.copy(p.target);
+          controls.update();
+        }
+      }
+
+      function resetView() {
+        applyExplode(0.15, false);
+        setGateBlocked(false);
+        setHumanTakeover(false);
+        if (window.gsap && !bridge.prefersReducedMotion) {
+          gsap.to(camera.position, { x: DEFAULT_CAM_POS.x, y: DEFAULT_CAM_POS.y, z: DEFAULT_CAM_POS.z, duration: 0.8, ease: 'power2.out' });
+          gsap.to(controls.target, { x: DEFAULT_TARGET.x, y: DEFAULT_TARGET.y, z: DEFAULT_TARGET.z, duration: 0.8, ease: 'power2.out' });
+        } else {
+          camera.position.copy(DEFAULT_CAM_POS);
+          controls.target.copy(DEFAULT_TARGET);
+          controls.update();
+        }
+      }
+
+      // Pointer click raycasting (distinguished from orbit drags)
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let downPos = { x: 0, y: 0 };
+
+      canvas.addEventListener('pointerdown', (ev) => {
+        downPos = { x: ev.clientX, y: ev.clientY };
+      });
+      canvas.addEventListener('pointerup', (ev) => {
+        if (Math.hypot(ev.clientX - downPos.x, ev.clientY - downPos.y) > 6) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(pickables, false);
+        if (hits.length > 0) {
+          const hit = hits[0].object;
+          if (hit.userData.extraType === 'cabinet') {
+            cabPulseTimer = 1.6;
+            bridge.toggleCabinetPulse();
+          } else if (hit.userData.layerIndex !== undefined) {
+            bridge.selectLayerFrom3D(hit.userData.layerIndex);
+            focusLayer(hit.userData.layerIndex);
+          }
+        }
+      });
+
+      // Responsive Resize Handler
+      function handleResize() {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        if (!w || !h) return;
+        const aspect = w / h;
+        camera.aspect = aspect;
+        camera.fov = aspect < 0.9 ? 44 : 31;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+      window.addEventListener('resize', handleResize);
+      handleResize();
+
+      // Apply initial explode state
+      applyExplode(bridge.state.explodeFactor, true);
+
+      // Register API with UI
+      bridge.registerScene({ setMode, setGateBlocked, setHumanTakeover, setExplode: applyExplode, focusLayer, resetView });
+
+      // GSAP ScrollTrigger Exploded Choreography
+      if (window.gsap && window.ScrollTrigger && !bridge.prefersReducedMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.create({
+          trigger: '#teardown-grid',
+          start: 'top 95%',
+          end: 'top 25%',
+          scrub: 0.7,
+          onUpdate: (self) => {
+            const val = 0.15 + self.progress * 0.85;
+            applyExplode(val, true);
+            bridge.setExplodeFromScroll(val);
+            diorama.rotation.y = self.progress * 0.14;
+          }
+        });
+      }
+
+      // Animation Loop (gentle tactile museum motion)
+      let elapsed = 0;
+      let lastNow = performance.now();
+      const tangent = new THREE.Vector3();
+      const lookTarget = new THREE.Vector3();
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min((now - lastNow) / 1000, 0.05);
+        lastNow = now;
+        if (!bridge.state.flowPaused) elapsed += dt;
+
+        controls.update();
+
+        // Gentle brass key pendulum sway outside the glass
+        if (!bridge.state.flowPaused) {
+          keySwingPivot.rotation.z = Math.sin(elapsed * 1.4) * 0.07;
+          takeoverIndicator.position.y = 1.38 + Math.sin(elapsed * 2.8) * 0.06;
+        }
+
+        // External MCP pulse travels outside the room from lockbox to cloud endpoint
+        const mcpT = (elapsed * 0.28) % 1;
+        mcpCurve.getPointAt(mcpT, mcpPulseSphere.position);
+
+        // Paper-airplane packets flying out the window
+        planes.forEach((p) => {
+          const isGateHolding = bridge.state.gateBlocked && p.t >= 0.31 && p.t <= 0.37;
+          if (!bridge.state.flowPaused && !isGateHolding) {
+            p.t = (p.t + dt * p.speed) % 1;
+          }
+          // In Enterprise hardened mode, packets briefly dip/pause near shutter to visually "sort"
+          const pos = egressCurve.getPointAt(p.t);
+          p.mesh.position.copy(pos);
+          if (!isGateHolding) {
+            egressCurve.getTangentAt(p.t, tangent);
+            lookTarget.copy(pos).add(tangent);
+            p.mesh.lookAt(lookTarget);
+            p.mesh.rotateY(-Math.PI / 2);
+          }
+          // Fade softly at start/end inside room or far out
+          const fade = p.t < 0.08 ? p.t / 0.08 : (p.t > 0.9 ? (1 - p.t) / 0.1 : 1);
+          p.mesh.scale.setScalar(1.22 * fade);
+        });
+
+        // Subtle periodic shake & amber glow on Black-Box Filing Cabinet
+        const periodicPulse = !bridge.state.flowPaused && (elapsed % 7.5) > 6.2;
+        if (cabPulseTimer > 0) cabPulseTimer = Math.max(0, cabPulseTimer - dt);
+        if (cabPulseTimer > 0 || periodicPulse) {
+          cabinetGroup.rotation.z = Math.sin(elapsed * 28) * 0.012;
+          cabGlowMat.opacity = 0.18 + Math.sin(elapsed * 8) * 0.06;
+        } else {
+          cabinetGroup.rotation.z *= 0.85;
+          cabGlowMat.opacity *= 0.88;
+        }
+
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate);
+
+      statusEl.textContent = '3D Diorama · WebGL Ready';
+    } catch (err) {
+      console.warn('3D scene initialization failed, using CSS fallback:', err);
+      bridge.showFallback('CSS Isometric Fallback');
+    }
   </script>
 </body>
 </html>
