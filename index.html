@@ -2439,6 +2439,7 @@
       const THREE = await import('three');
       const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
       const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+      const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
 
       // Renderer setup (bright editorial studio aesthetic)
       let renderer;
@@ -2454,65 +2455,96 @@
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.06;
+      renderer.toneMappingExposure = 1.04;
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog('#F2F0EA', 18, 38);
+      scene.fog = new THREE.Fog('#F3F1EB', 19, 40);
 
-      const camera = new THREE.PerspectiveCamera(31, stage.clientWidth / stage.clientHeight, 0.1, 80);
-      const DEFAULT_CAM_POS = new THREE.Vector3(6.6, 5.1, 7.6);
-      const DEFAULT_TARGET = new THREE.Vector3(0.22, 0.88, -0.08);
+      // Real PBR studio image-based lighting (RoomEnvironment) for gleaming brass, steel, ceramic & glass
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environment = envTex;
+      if ('environmentIntensity' in scene) scene.environmentIntensity = 0.62;
+      pmrem.dispose();
+
+      const camera = new THREE.PerspectiveCamera(30, stage.clientWidth / stage.clientHeight, 0.1, 80);
+      const DEFAULT_CAM_POS = new THREE.Vector3(6.8, 5.15, 7.85);
+      const DEFAULT_TARGET = new THREE.Vector3(0.24, 0.88, -0.06);
       camera.position.copy(DEFAULT_CAM_POS);
 
       const controls = new OrbitControls(camera, canvas);
       controls.target.copy(DEFAULT_TARGET);
       controls.enableDamping = true;
-      controls.dampingFactor = 0.06;
+      controls.dampingFactor = 0.055;
       controls.enableZoom = false; // Keep page scrolling smooth and untrapped
       controls.enablePan = false;
-      controls.minPolarAngle = 0.36;
+      controls.minPolarAngle = 0.34;
       controls.maxPolarAngle = 1.38;
       controls.minAzimuthAngle = -Math.PI * 0.65;
       controls.maxAzimuthAngle = Math.PI * 0.85;
       controls.update();
 
-      // Clean Bright Studio Lighting
-      const hemiLight = new THREE.HemisphereLight('#FFFFFF', '#E6E1D5', 1.15);
-      hemiLight.position.set(0, 12, 0);
+      // Clean Bright Studio Three-Point Lighting
+      const hemiLight = new THREE.HemisphereLight('#FFFFFF', '#E6E0D3', 0.95);
+      hemiLight.position.set(0, 14, 0);
       scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight('#FFFDF8', 1.45);
-      keyLight.position.set(7.5, 13.5, 7.0);
+      const keyLight = new THREE.DirectionalLight('#FFFDF7', 1.55);
+      keyLight.position.set(7.8, 14.0, 7.2);
       keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.mapSize.set(2048, 2048);
       keyLight.shadow.camera.near = 2;
       keyLight.shadow.camera.far = 30;
-      const sBound = 6.2;
+      const sBound = 5.8;
       keyLight.shadow.camera.left = -sBound;
       keyLight.shadow.camera.right = sBound;
       keyLight.shadow.camera.top = sBound;
       keyLight.shadow.camera.bottom = -sBound;
-      keyLight.shadow.bias = -0.0005;
-      keyLight.shadow.radius = 3;
+      keyLight.shadow.bias = -0.0004;
+      keyLight.shadow.normalBias = 0.022;
+      keyLight.shadow.radius = 3.2;
       scene.add(keyLight);
 
-      const fillLight = new THREE.DirectionalLight('#E3EEF0', 0.55);
-      fillLight.position.set(-8, 6, -4);
+      const fillLight = new THREE.DirectionalLight('#E2EEF2', 0.5);
+      fillLight.position.set(-8.5, 6.5, -4);
       scene.add(fillLight);
 
-      const rimLight = new THREE.DirectionalLight('#FFF3E0', 0.45);
-      rimLight.position.set(-2, 5, -9);
+      const rimLight = new THREE.DirectionalLight('#FFF1DC', 0.55);
+      rimLight.position.set(-2.5, 5.5, -9.5);
       scene.add(rimLight);
 
-      // Soft Floor Shadow Receiver
+      // Soft Floor Shadow Receiver + Procedural Ambient Occlusion Contact Shadow
       const floorPlane = new THREE.Mesh(
         new THREE.PlaneGeometry(36, 36),
-        new THREE.ShadowMaterial({ color: '#2B2A26', opacity: 0.11 })
+        new THREE.ShadowMaterial({ color: '#262520', opacity: 0.12 })
       );
       floorPlane.rotation.x = -Math.PI / 2;
-      floorPlane.position.y = -0.37;
+      floorPlane.position.y = -0.46;
       floorPlane.receiveShadow = true;
       scene.add(floorPlane);
+
+      function createContactShadowTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createRadialGradient(256, 256, 60, 256, 256, 240);
+        grad.addColorStop(0.0, 'rgba(28, 26, 22, 0.24)');
+        grad.addColorStop(0.45, 'rgba(28, 26, 22, 0.11)');
+        grad.addColorStop(0.78, 'rgba(28, 26, 22, 0.03)');
+        grad.addColorStop(1.0, 'rgba(28, 26, 22, 0.0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+        return new THREE.CanvasTexture(c);
+      }
+
+      const contactShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(10.6, 7.3),
+        new THREE.MeshBasicMaterial({ map: createContactShadowTexture(), transparent: true, depthWrite: false })
+      );
+      contactShadow.rotation.x = -Math.PI / 2;
+      contactShadow.position.set(0.28, -0.455, 0.08);
+      scene.add(contactShadow);
 
       // Shared Procedural Textures
       function createWoodTexture() {
@@ -2721,32 +2753,105 @@
       const diorama = new THREE.Group();
       scene.add(diorama);
 
-      // ---- SOLID MUSEUM PLINTH ----
-      const plinth = new THREE.Mesh(new RoundedBoxGeometry(7.6, 0.36, 4.9, 4, 0.08), matPlinth);
+      // ---- SOLID MUSEUM PLINTH (with isolation feet & engraved brass plaque) ----
+      const plinth = new THREE.Mesh(new RoundedBoxGeometry(7.6, 0.36, 4.9, 5, 0.08), matPlinth);
       plinth.position.set(0.25, -0.18, 0.05);
       plinth.receiveShadow = true;
       plinth.castShadow = true;
       diorama.add(plinth);
 
       // Subtle brass inlay strip around plinth
-      const plinthBand = new THREE.Mesh(new RoundedBoxGeometry(7.66, 0.04, 4.96, 2, 0.015), matPlinthRim);
+      const plinthBand = new THREE.Mesh(new RoundedBoxGeometry(7.66, 0.036, 4.96, 3, 0.015), matPlinthRim);
       plinthBand.position.set(0.25, -0.05, 0.05);
       diorama.add(plinthBand);
+
+      // Chamfered dark-walnut & brass isolation feet (grounds plinth cleanly above studio floor)
+      [[-3.05, -1.95], [3.55, -1.95], [-3.05, 2.05], [3.55, 2.05]].forEach(([fx, fz]) => {
+        const foot = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.18, 0.14, 0.1, 20),
+          matDarkWood
+        );
+        foot.position.set(fx, -0.41, fz);
+        foot.castShadow = true;
+        foot.receiveShadow = true;
+        diorama.add(foot);
+        const footCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.02, 20), matBrass);
+        footCollar.position.set(fx, -0.365, fz);
+        diorama.add(footCollar);
+      });
+
+      // Engraved Brushed-Brass Museum Plaque on Front Edge
+      function createPlaqueTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 96;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 512, 96);
+        g.addColorStop(0, '#D4B46A');
+        g.addColorStop(0.5, '#E4C982');
+        g.addColorStop(1, '#C7A252');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 512, 96);
+        ctx.strokeStyle = 'rgba(72, 54, 18, 0.45)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(8, 8, 496, 80);
+        ctx.fillStyle = '#2B2414';
+        ctx.font = '700 26px ui-monospace, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('GROK BOT · TRUST BOUNDARY MODEL', 256, 46);
+        ctx.fillStyle = '#4B3E22';
+        ctx.font = '600 16px ui-sans-serif, sans-serif';
+        ctx.fillText('SPACEXSI ARCHITECTURAL DIORAMA  ·  DEC 2026', 256, 72);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      const plaque = new THREE.Mesh(
+        new RoundedBoxGeometry(1.72, 0.16, 0.03, 2, 0.008),
+        new THREE.MeshStandardMaterial({ map: createPlaqueTexture(), roughness: 0.34, metalness: 0.65 })
+      );
+      plaque.position.set(0.25, -0.2, 2.505);
+      diorama.add(plaque);
 
       // Warm Parquet Floor inside Apartment Unit
       const floorWood = new THREE.Mesh(
         new RoundedBoxGeometry(4.2, 0.05, 3.2, 2, 0.01),
-        new THREE.MeshStandardMaterial({ map: createWoodTexture(), roughness: 0.65 })
+        new THREE.MeshStandardMaterial({ map: createWoodTexture(), roughness: 0.6 })
       );
       floorWood.position.set(-0.65, 0.025, -0.15);
       floorWood.receiveShadow = true;
       diorama.add(floorWood);
       tagLayer(floorWood, 2);
 
+      // Procedural Woven Bouclé Rug Texture
+      function createRugTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 384;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#EAE4DA';
+        ctx.fillRect(0, 0, 512, 384);
+        ctx.fillStyle = '#DDD5C7';
+        for (let y = 0; y < 384; y += 12) {
+          ctx.fillRect(0, y, 512, 4);
+        }
+        // Subtle architectural border lines
+        ctx.strokeStyle = '#C9BBA4';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(20, 20, 472, 344);
+        ctx.strokeStyle = '#B7C7BF';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, 440, 312);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
       // Soft Woven Rug under Desk
       const rug = new THREE.Mesh(
-        new RoundedBoxGeometry(2.15, 0.025, 1.45, 2, 0.008),
-        new THREE.MeshStandardMaterial({ color: '#E8E3D9', roughness: 0.95 })
+        new RoundedBoxGeometry(2.18, 0.024, 1.48, 3, 0.01),
+        new THREE.MeshStandardMaterial({ map: createRugTexture(), roughness: 0.96 })
       );
       rug.position.set(-0.98, 0.055, -0.22);
       rug.receiveShadow = true;
@@ -2789,6 +2894,30 @@
       );
       artHill.position.set(-1.35, 1.26, -1.591);
       roomGroup.add(artHill);
+
+      // Minimalist Brass-Rimmed Wall Clock
+      const clockGroup = new THREE.Group();
+      clockGroup.position.set(-0.35, 1.48, -1.61);
+      const clockRim = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.02, 12, 28), matBrass);
+      clockGroup.add(clockRim);
+      const clockFace = new THREE.Mesh(
+        new THREE.CircleGeometry(0.175, 28),
+        new THREE.MeshStandardMaterial({ color: '#FCFBF8', roughness: 0.7 })
+      );
+      clockFace.position.z = -0.005;
+      clockGroup.add(clockFace);
+      const hourHand = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.09, 0.008), matSlate);
+      hourHand.position.set(0.02, 0.032, 0.012);
+      hourHand.rotation.z = -0.6;
+      clockGroup.add(hourHand);
+      const minuteHand = new THREE.Mesh(new THREE.BoxGeometry(0.009, 0.13, 0.008), matBrass);
+      minuteHand.position.set(0, 0.05, 0.016);
+      clockGroup.add(minuteHand);
+      const clockPin = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.024, 12), matBrass);
+      clockPin.rotation.x = Math.PI / 2;
+      clockPin.position.z = 0.014;
+      clockGroup.add(clockPin);
+      roomGroup.add(clockGroup);
 
       // Right exterior wall with REAL ExtrudeGeometry Window Opening!
       const wallShape = new THREE.Shape();
@@ -2868,15 +2997,35 @@
       monScreen.position.set(0.02, 1.15, -0.13);
       deskGroup.add(monScreen);
 
+      // Felt Desk Mat
+      const deskMat = new THREE.Mesh(
+        new RoundedBoxGeometry(0.96, 0.012, 0.36, 2, 0.004),
+        new THREE.MeshStandardMaterial({ color: '#D8D4C9', roughness: 0.94 })
+      );
+      deskMat.position.set(0.08, 0.783, 0.14);
+      deskMat.receiveShadow = true;
+      deskGroup.add(deskMat);
+
       // Tiny Keyboard
       const keyboard = new THREE.Mesh(
         new RoundedBoxGeometry(0.48, 0.022, 0.16, 2, 0.008),
-        new THREE.MeshStandardMaterial({ color: '#EAEAE4', roughness: 0.5 })
+        new THREE.MeshStandardMaterial({ color: '#F0EFEA', roughness: 0.45 })
       );
-      keyboard.position.set(0.02, 0.79, 0.14);
+      keyboard.position.set(0.0, 0.794, 0.14);
+      keyboard.castShadow = true;
       deskGroup.add(keyboard);
 
-      // Tiny Ceramic Coffee Mug (LatheGeometry)
+      // Minimalist Ergonomic Mouse
+      const mouse = new THREE.Mesh(
+        new THREE.SphereGeometry(0.044, 16, 12),
+        new THREE.MeshStandardMaterial({ color: '#F4F3EE', roughness: 0.32 })
+      );
+      mouse.scale.set(0.85, 0.5, 1.25);
+      mouse.position.set(0.39, 0.795, 0.15);
+      mouse.castShadow = true;
+      deskGroup.add(mouse);
+
+      // Tiny Ceramic Coffee Mug (LatheGeometry + handle + espresso surface)
       const mugProfile = [
         new THREE.Vector2(0, 0),
         new THREE.Vector2(0.048, 0),
@@ -2885,13 +3034,46 @@
         new THREE.Vector2(0.042, 0.015),
         new THREE.Vector2(0, 0.015)
       ];
+      const mugGroup = new THREE.Group();
+      mugGroup.position.set(0.65, 0.78, 0.14);
       const mug = new THREE.Mesh(
-        new THREE.LatheGeometry(mugProfile, 16),
-        new THREE.MeshStandardMaterial({ color: '#F2EDE4', roughness: 0.35 })
+        new THREE.LatheGeometry(mugProfile, 22),
+        new THREE.MeshStandardMaterial({ color: '#F5F1E9', roughness: 0.22, metalness: 0.04 })
       );
-      mug.position.set(0.62, 0.78, 0.12);
       mug.castShadow = true;
-      deskGroup.add(mug);
+      mugGroup.add(mug);
+      const mugHandle = new THREE.Mesh(
+        new THREE.TorusGeometry(0.026, 0.007, 8, 16, Math.PI * 1.15),
+        new THREE.MeshStandardMaterial({ color: '#F5F1E9', roughness: 0.22 })
+      );
+      mugHandle.rotation.z = -Math.PI * 0.55;
+      mugHandle.position.set(0.052, 0.046, 0);
+      mugGroup.add(mugHandle);
+      const coffeeTop = new THREE.Mesh(
+        new THREE.CircleGeometry(0.042, 18),
+        new THREE.MeshStandardMaterial({ color: '#4A2F1D', roughness: 0.18 })
+      );
+      coffeeTop.rotation.x = -Math.PI / 2;
+      coffeeTop.position.set(0, 0.078, 0);
+      mugGroup.add(coffeeTop);
+      deskGroup.add(mugGroup);
+
+      // Miniature Stack of 3 Hardcover Reference Books (left back corner)
+      const bookSpecs = [
+        { w: 0.28, h: 0.042, d: 0.2, color: '#2F6B54', rot: 0.08, y: 0.801 },
+        { w: 0.25, h: 0.038, d: 0.18, color: '#C67B59', rot: -0.14, y: 0.841 },
+        { w: 0.23, h: 0.034, d: 0.16, color: '#EAE3D2', rot: 0.04, y: 0.877 }
+      ];
+      bookSpecs.forEach((b) => {
+        const book = new THREE.Mesh(
+          new RoundedBoxGeometry(b.w, b.h, b.d, 2, 0.006),
+          new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.72 })
+        );
+        book.position.set(-0.62, b.y, 0.18);
+        book.rotation.y = b.rot;
+        book.castShadow = true;
+        deskGroup.add(book);
+      });
 
       // Potted Plant in corner (LatheGeometry pot + sculpted leaves)
       const plantGroup = new THREE.Group();
@@ -3113,22 +3295,34 @@
       cabBody.receiveShadow = true;
       cabinetGroup.add(cabBody);
 
-      // 3 Sealed Drawer fronts + Brass pulls + Keyhole lock
+      // 3 Sealed Drawer fronts + Brass pulls + Card-holder frames + Keyhole lock
       [0.26, 0.68, 1.1].forEach((dy) => {
         const drawer = new THREE.Mesh(
           new RoundedBoxGeometry(0.74, 0.34, 0.04, 2, 0.015),
-          new THREE.MeshStandardMaterial({ color: '#585650', roughness: 0.52 })
+          new THREE.MeshStandardMaterial({ color: '#585650', roughness: 0.48, metalness: 0.16 })
         );
         drawer.position.set(0, dy, 0.325);
         cabinetGroup.add(drawer);
-        const pull = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.035, 0.04, 2, 0.01), matBrass);
-        pull.position.set(0, dy + 0.04, 0.355);
+        const pull = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.032, 0.04, 2, 0.01), matBrass);
+        pull.position.set(0, dy - 0.04, 0.355);
         cabinetGroup.add(pull);
+        const labelFrame = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.08, 0.02, 2, 0.006), matBrass);
+        labelFrame.position.set(0, dy + 0.075, 0.348);
+        cabinetGroup.add(labelFrame);
+        const labelCard = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.145, 0.052),
+          new THREE.MeshBasicMaterial({ color: '#C8C5BC' })
+        );
+        labelCard.position.set(0, dy + 0.075, 0.36);
+        cabinetGroup.add(labelCard);
       });
-      const cabLock = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.03, 14), matBrass);
+      const cabLock = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.03, 16), matBrass);
       cabLock.rotation.x = Math.PI / 2;
       cabLock.position.set(0.3, 1.24, 0.35);
       cabinetGroup.add(cabLock);
+      const lockBar = new THREE.Mesh(new RoundedBoxGeometry(0.032, 1.18, 0.035, 2, 0.01), matBrushedSteel);
+      lockBar.position.set(0.42, 0.69, 0.27);
+      cabinetGroup.add(lockBar);
 
       // Subtle warm-amber glow rim around cabinet (pulses when queried)
       const cabGlowMat = new THREE.MeshBasicMaterial({
@@ -3170,69 +3364,91 @@
 
       const glassW = 4.38, glassH = 2.15, glassD = 3.38;
       const glassMat = new THREE.MeshPhysicalMaterial({
-        color: '#F3FAF7',
+        color: '#F2F9F6',
         transparent: true,
-        opacity: 0.14,
-        roughness: 0.08,
-        metalness: 0.02,
+        opacity: 0.15,
+        roughness: 0.06,
+        metalness: 0.04,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.1,
+        clearcoatRoughness: 0.08,
+        reflectivity: 0.9,
         depthWrite: false,
         side: THREE.DoubleSide
       });
 
       // Top pane
-      const topGlass = new THREE.Mesh(new THREE.BoxGeometry(glassW, 0.04, glassD), glassMat);
+      const topGlass = new THREE.Mesh(new THREE.BoxGeometry(glassW, 0.035, glassD), glassMat);
       topGlass.position.set(0, glassH, 0);
       glassDomeGroup.add(topGlass);
 
-      // Front & Back & Left glass panes
-      const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(glassW, glassH, 0.03), glassMat);
+      // Front & Left glass panes
+      const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(glassW, glassH, 0.028), glassMat);
       frontGlass.position.set(0, glassH / 2, glassD / 2);
       glassDomeGroup.add(frontGlass);
 
-      const leftGlass = new THREE.Mesh(new THREE.BoxGeometry(0.03, glassH, glassD), glassMat);
+      const leftGlass = new THREE.Mesh(new THREE.BoxGeometry(0.028, glassH, glassD), glassMat);
       leftGlass.position.set(-glassW / 2, glassH / 2, 0);
       glassDomeGroup.add(leftGlass);
 
-      // Sleek rounded brass/slate architectural corner posts (not harsh wireframes!)
-      const postMat = new THREE.MeshStandardMaterial({ color: '#7D827E', roughness: 0.35, metalness: 0.55 });
+      // Subtle diagonal architectural sheen strips on front glass pane
+      const sheenMat = new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.14, depthWrite: false });
+      const sheen1 = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 2.25), sheenMat);
+      sheen1.position.set(-0.95, glassH / 2, glassD / 2 + 0.017);
+      sheen1.rotation.z = -0.34;
+      glassDomeGroup.add(sheen1);
+      const sheen2 = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 2.2), sheenMat);
+      sheen2.position.set(-0.62, glassH / 2, glassD / 2 + 0.017);
+      sheen2.rotation.z = -0.34;
+      glassDomeGroup.add(sheen2);
+
+      // Sleek rounded anodized slate corner posts + machined brass corner L-brackets
+      const postMat = new THREE.MeshStandardMaterial({ color: '#6E736E', roughness: 0.28, metalness: 0.65 });
       [
         [-glassW / 2, -glassD / 2],
         [glassW / 2, -glassD / 2],
         [-glassW / 2, glassD / 2],
         [glassW / 2, glassD / 2]
       ].forEach(([px, pz]) => {
-        const post = new THREE.Mesh(new RoundedBoxGeometry(0.075, glassH + 0.04, 0.075, 2, 0.02), postMat);
+        const post = new THREE.Mesh(new RoundedBoxGeometry(0.072, glassH + 0.04, 0.072, 2, 0.018), postMat);
         post.position.set(px, glassH / 2, pz);
         glassDomeGroup.add(post);
+
+        // Machined brass corner collar brackets (top & bottom)
+        [0.06, glassH - 0.02].forEach((by) => {
+          const cap = new THREE.Mesh(new RoundedBoxGeometry(0.11, 0.09, 0.11, 2, 0.015), matBrass);
+          cap.position.set(px, by, pz);
+          glassDomeGroup.add(cap);
+        });
       });
 
       // Top bezel frame
-      [[0, glassD / 2, glassW + 0.08, 0.075], [0, -glassD / 2, glassW + 0.08, 0.075]].forEach(([bx, bz, bw, bd]) => {
-        const beam = new THREE.Mesh(new RoundedBoxGeometry(bw, 0.075, bd, 2, 0.02), postMat);
+      [[0, glassD / 2, glassW + 0.08, 0.072], [0, -glassD / 2, glassW + 0.08, 0.072]].forEach(([bx, bz, bw, bd]) => {
+        const beam = new THREE.Mesh(new RoundedBoxGeometry(bw, 0.072, bd, 2, 0.018), postMat);
         beam.position.set(bx, glassH, bz);
         glassDomeGroup.add(beam);
       });
-      [[glassW / 2, 0, 0.075, glassD + 0.08], [-glassW / 2, 0, 0.075, glassD + 0.08]].forEach(([bx, bz, bw, bd]) => {
-        const beam = new THREE.Mesh(new RoundedBoxGeometry(bw, 0.075, bd, 2, 0.02), postMat);
+      [[glassW / 2, 0, 0.072, glassD + 0.08], [-glassW / 2, 0, 0.072, glassD + 0.08]].forEach(([bx, bz, bw, bd]) => {
+        const beam = new THREE.Mesh(new RoundedBoxGeometry(bw, 0.072, bd, 2, 0.018), postMat);
         beam.position.set(bx, glassH, bz);
         glassDomeGroup.add(beam);
       });
 
-      // Museum bell-jar brass knob handle on top of glass dome
+      // Museum bell-jar brass knob handle with stepped base ring on top of glass dome
+      const domeKnobBase = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.025, 24), matBrass);
+      domeKnobBase.position.set(0, glassH + 0.018, 0);
+      glassDomeGroup.add(domeKnobBase);
       const domeKnob = new THREE.Mesh(
         new THREE.LatheGeometry([
           new THREE.Vector2(0, 0),
-          new THREE.Vector2(0.14, 0),
-          new THREE.Vector2(0.06, 0.08),
-          new THREE.Vector2(0.11, 0.16),
-          new THREE.Vector2(0.08, 0.21),
-          new THREE.Vector2(0, 0.22)
-        ], 20),
+          new THREE.Vector2(0.13, 0),
+          new THREE.Vector2(0.058, 0.08),
+          new THREE.Vector2(0.115, 0.16),
+          new THREE.Vector2(0.082, 0.215),
+          new THREE.Vector2(0, 0.225)
+        ], 24),
         matBrass
       );
-      domeKnob.position.set(0, glassH + 0.02, 0);
+      domeKnob.position.set(0, glassH + 0.025, 0);
       domeKnob.castShadow = true;
       glassDomeGroup.add(domeKnob);
       tagLayer(glassDomeGroup, 2);
@@ -3243,11 +3459,18 @@
       diorama.add(keychainGroup);
 
       // Brushed-steel Bank Deposit Lockbox sitting outside the glass case
-      const lockbox = new THREE.Mesh(new RoundedBoxGeometry(1.02, 0.68, 0.82, 3, 0.05), matBrushedSteel);
+      const lockbox = new THREE.Mesh(new RoundedBoxGeometry(1.02, 0.68, 0.82, 4, 0.055), matBrushedSteel);
       lockbox.position.set(0, 0.34, -0.35);
       lockbox.castShadow = true;
       lockbox.receiveShadow = true;
       keychainGroup.add(lockbox);
+
+      // Corner brass rivet studs on front face of deposit box
+      [[-0.4, 0.12], [0.4, 0.12], [-0.4, 0.56], [0.4, 0.56]].forEach(([rx, ry]) => {
+        const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), matBrass);
+        rivet.position.set(rx, ry, 0.062);
+        keychainGroup.add(rivet);
+      });
 
       const dial = new THREE.Mesh(
         new THREE.LatheGeometry([
@@ -3615,6 +3838,16 @@
         }
       });
 
+      canvas.addEventListener('pointermove', (ev) => {
+        if (ev.buttons !== 0) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(pickables, false);
+        canvas.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+      });
+
       // Responsive Resize Handler
       function handleResize() {
         const w = stage.clientWidth;
@@ -3622,7 +3855,7 @@
         if (!w || !h) return;
         const aspect = w / h;
         camera.aspect = aspect;
-        camera.fov = aspect < 0.9 ? 44 : 31;
+        camera.fov = aspect < 0.9 ? 44 : 30;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
       }
@@ -3666,10 +3899,12 @@
 
         controls.update();
 
-        // Gentle brass key pendulum sway outside the glass
+        // Gentle brass key pendulum sway, takeover float & wall clock tick
         if (!bridge.state.flowPaused) {
           keySwingPivot.rotation.z = Math.sin(elapsed * 1.4) * 0.07;
           takeoverIndicator.position.y = 1.38 + Math.sin(elapsed * 2.8) * 0.06;
+          minuteHand.rotation.z = -(elapsed * 0.12);
+          hourHand.rotation.z = -0.6 - (elapsed * 0.01);
         }
 
         // External MCP pulse travels outside the room from lockbox to cloud endpoint
